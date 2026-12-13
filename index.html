@@ -1,0 +1,61 @@
+CREATE TABLE venue_usage_logs (
+    phone VARCHAR(15) PRIMARY KEY,
+    request_code VARCHAR(20) NOT NULL,
+    requester_name VARCHAR(100) NOT NULL,
+    department VARCHAR(100) NOT NULL,
+    venue_name VARCHAR(100) NOT NULL,
+    equipment_list TEXT,
+    activity_name VARCHAR(200) NOT NULL,
+    usage_detail TEXT,
+    attendee_count INT,
+    usage_date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    attachment_url VARCHAR(255),
+    status VARCHAR(20) DEFAULT 'pending',
+    approver_name VARCHAR(100),
+    return_note TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO venue_usage_logs (
+    phone, request_code, requester_name, department, venue_name,
+    equipment_list, activity_name, usage_detail, attendee_count,
+    usage_date, start_time, end_time, attachment_url, status,
+    approver_name, return_note
+) VALUES
+(
+    '0810000001', 'CBW-69001', 'นางสาวสมศรี ใจดี', 'กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี',
+    'หอประชุมโรงเรียนชัยบาดาลวิทยา', 'ไมโครโฟนไร้สาย 4 ตัว, โปรเจกเตอร์, โต๊ะลงทะเบียน 3 ตัว',
+    'อบรมเชิงปฏิบัติการโครงงานวิทยาศาสตร์', 'จัดเก้าอี้แบบห้องบรรยาย พร้อมเวทีกลาง', 180,
+    '2026-12-15', '08:30:00', '16:00:00', 'https://school.example.com/docs/cbw69001.pdf',
+    'approved', 'นายสมชาย พัฒนา', NULL
+),
+(
+    '0810000002', 'CBW-69002', 'นายวิทยา รักเรียน', 'กลุ่มสาระการเรียนรู้คณิตศาสตร์',
+    'ห้องประชุมอาคาร 1', 'ไมโครโฟนตั้งโต๊ะ 2 ตัว, จอทีวีนำเสนอ',
+    'ประชุมวางแผนติวเข้ม O-NET ม.6', 'จัดโต๊ะประชุมรูปตัวยู (U-Shape)', 25,
+    '2026-12-16', '13:00:00', '15:30:00', 'https://school.example.com/docs/cbw69002.pdf',
+    'pending', NULL, NULL
+),
+(
+    '0810000003', 'CBW-69003', 'นางนภาพร สอนศิลป์', 'กลุ่มสาระการเรียนรู้ภาษาไทย',
+    'ห้องโสตทัศนศึกษา', 'เครื่องเสียง, คอมพิวเตอร์โน้ตบุ๊ก, ไมโครโฟน 2 ตัว',
+    'ประกวดสุนทรพจน์ระดับมัธยมศึกษาตอนต้น', 'จัดที่นั่งผู้ชมและโต๊ะกรรมการด้านหน้า 3 ตัว', 60,
+    '2026-12-14', '09:00:00', '12:00:00', 'https://school.example.com/docs/cbw69003.pdf',
+    'completed', 'นายสมชาย พัฒนา', 'สถานที่เรียบร้อยดี คืนไมโครโฟนครบ 2 ตัว'
+),
+(
+    '0810000004', 'CBW-69004', 'นายเอกชัย กล้าหาญ', 'กลุ่มสาระการเรียนรู้สุขศึกษาและพลศึกษา',
+    'สนามกีฬาอเนกประสงค์ (โดม)', 'ลำโพงล้อลาก, ไมโครโฟนไร้สาย 2 ตัว, โต๊ะกรรมการ 2 ตัว',
+    'แข่งขันบาสเกตบอลกีฬาสีภายใน', 'ตั้งโต๊ะกรรมการข้างสนามและเคลียร์พื้นที่รอบสนาม', 250,
+    '2026-12-17', '14:30:00', '17:00:00', NULL,
+    'approved', 'นายสมชาย พัฒนา', NULL
+),
+(
+    '0810000005', 'CBW-69005', 'นางสาวพิมพ์ชนก สว่างจิต', 'กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ',
+    'ห้องประชุมอาคาร 1', 'โปรเจกเตอร์, ไวท์บอร์ดเคลื่อนที่',
+    'ค่ายภาษาอังกฤษเพื่อการสื่อสาร', 'จัดโต๊ะกลุ่มย่อย 5 กลุ่ม กลุ่มละ 8 คน', 40,
+    '2026-12-16', '13:30:00', '16:00:00', 'https://school.example.com/docs/cbw69005.pdf',
+    'rejected', 'นายสมชาย พัฒนา', 'ไม่อนุมัติเนื่องจากเวลาซ้อนทับกับกลุ่มสาระฯ คณิตศาสตร์'
+);
