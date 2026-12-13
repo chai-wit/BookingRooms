@@ -1,61 +1,1025 @@
-CREATE TABLE venue_usage_logs (
-    phone VARCHAR(15) PRIMARY KEY,
-    request_code VARCHAR(20) NOT NULL,
-    requester_name VARCHAR(100) NOT NULL,
-    department VARCHAR(100) NOT NULL,
-    venue_name VARCHAR(100) NOT NULL,
-    equipment_list TEXT,
-    activity_name VARCHAR(200) NOT NULL,
-    usage_detail TEXT,
-    attendee_count INT,
-    usage_date DATE NOT NULL,
-    start_time TIME NOT NULL,
-    end_time TIME NOT NULL,
-    attachment_url VARCHAR(255),
-    status VARCHAR(20) DEFAULT 'pending',
-    approver_name VARCHAR(100),
-    return_note TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ระบบขอใช้สถานที่ภายในโรงเรียนชัยบาดาลวิทยา</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --info-bg: #eff6ff;
+      --info-text: #1e40af;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
 
-INSERT INTO venue_usage_logs (
-    phone, request_code, requester_name, department, venue_name,
-    equipment_list, activity_name, usage_detail, attendee_count,
-    usage_date, start_time, end_time, attachment_url, status,
-    approver_name, return_note
-) VALUES
-(
-    '0810000001', 'CBW-69001', 'นางสาวสมศรี ใจดี', 'กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี',
-    'หอประชุมโรงเรียนชัยบาดาลวิทยา', 'ไมโครโฟนไร้สาย 4 ตัว, โปรเจกเตอร์, โต๊ะลงทะเบียน 3 ตัว',
-    'อบรมเชิงปฏิบัติการโครงงานวิทยาศาสตร์', 'จัดเก้าอี้แบบห้องบรรยาย พร้อมเวทีกลาง', 180,
-    '2026-12-15', '08:30:00', '16:00:00', 'https://school.example.com/docs/cbw69001.pdf',
-    'approved', 'นายสมชาย พัฒนา', NULL
-),
-(
-    '0810000002', 'CBW-69002', 'นายวิทยา รักเรียน', 'กลุ่มสาระการเรียนรู้คณิตศาสตร์',
-    'ห้องประชุมอาคาร 1', 'ไมโครโฟนตั้งโต๊ะ 2 ตัว, จอทีวีนำเสนอ',
-    'ประชุมวางแผนติวเข้ม O-NET ม.6', 'จัดโต๊ะประชุมรูปตัวยู (U-Shape)', 25,
-    '2026-12-16', '13:00:00', '15:30:00', 'https://school.example.com/docs/cbw69002.pdf',
-    'pending', NULL, NULL
-),
-(
-    '0810000003', 'CBW-69003', 'นางนภาพร สอนศิลป์', 'กลุ่มสาระการเรียนรู้ภาษาไทย',
-    'ห้องโสตทัศนศึกษา', 'เครื่องเสียง, คอมพิวเตอร์โน้ตบุ๊ก, ไมโครโฟน 2 ตัว',
-    'ประกวดสุนทรพจน์ระดับมัธยมศึกษาตอนต้น', 'จัดที่นั่งผู้ชมและโต๊ะกรรมการด้านหน้า 3 ตัว', 60,
-    '2026-12-14', '09:00:00', '12:00:00', 'https://school.example.com/docs/cbw69003.pdf',
-    'completed', 'นายสมชาย พัฒนา', 'สถานที่เรียบร้อยดี คืนไมโครโฟนครบ 2 ตัว'
-),
-(
-    '0810000004', 'CBW-69004', 'นายเอกชัย กล้าหาญ', 'กลุ่มสาระการเรียนรู้สุขศึกษาและพลศึกษา',
-    'สนามกีฬาอเนกประสงค์ (โดม)', 'ลำโพงล้อลาก, ไมโครโฟนไร้สาย 2 ตัว, โต๊ะกรรมการ 2 ตัว',
-    'แข่งขันบาสเกตบอลกีฬาสีภายใน', 'ตั้งโต๊ะกรรมการข้างสนามและเคลียร์พื้นที่รอบสนาม', 250,
-    '2026-12-17', '14:30:00', '17:00:00', NULL,
-    'approved', 'นายสมชาย พัฒนา', NULL
-),
-(
-    '0810000005', 'CBW-69005', 'นางสาวพิมพ์ชนก สว่างจิต', 'กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ',
-    'ห้องประชุมอาคาร 1', 'โปรเจกเตอร์, ไวท์บอร์ดเคลื่อนที่',
-    'ค่ายภาษาอังกฤษเพื่อการสื่อสาร', 'จัดโต๊ะกลุ่มย่อย 5 กลุ่ม กลุ่มละ 8 คน', 40,
-    '2026-12-16', '13:30:00', '16:00:00', 'https://school.example.com/docs/cbw69005.pdf',
-    'rejected', 'นายสมชาย พัฒนา', 'ไม่อนุมัติเนื่องจากเวลาซ้อนทับกับกลุ่มสาระฯ คณิตศาสตร์'
-);
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Thonburi", "Segoe UI", Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-light:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f9fafb;
+    }
+
+    .btn-outline.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    /* Error Panel */
+    .error-panel {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 5px solid #dc2626;
+      color: var(--danger-text);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .error-panel.show {
+      display: block;
+    }
+
+    .error-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .error-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .error-meta {
+      font-size: 0.85rem;
+      margin: 4px 0 10px 0;
+    }
+
+    .error-detail {
+      background: #ffffff;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      max-height: 220px;
+      margin: 0 0 10px 0;
+      color: #7f1d1d;
+    }
+
+    .error-hint {
+      font-size: 0.85rem;
+      margin: 0;
+      color: #7f1d1d;
+    }
+
+    .error-close {
+      background: transparent;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Notice Panel (Empty / RLS hint) */
+    .notice-panel {
+      display: none;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 5px solid #d97706;
+      color: var(--warn-text);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .notice-panel.show {
+      display: block;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1 1 320px;
+    }
+
+    .input, .select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .input {
+      flex: 1 1 220px;
+    }
+
+    .select {
+      flex: 0 1 180px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Table Card - Strictly contained inside viewport */
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .table-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .table-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1320px;
+      font-size: 0.86rem;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    tbody td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    /* Sticky first column for easy horizontal reading on iPad */
+    th.sticky-col,
+    td.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #ffffff;
+      box-shadow: 2px 0 4px rgba(15, 23, 42, 0.05);
+    }
+
+    thead th.sticky-col {
+      background: #f1f5f9;
+      z-index: 3;
+    }
+
+    tbody tr:hover td.sticky-col {
+      background: #f8fafc;
+    }
+
+    .col-narrow { width: 95px; white-space: nowrap; }
+    .col-med { min-width: 140px; max-width: 210px; }
+    .col-wide { min-width: 180px; max-width: 260px; }
+    .text-center { text-align: center; }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-approved { background: #d1fae5; color: #065f46; }
+    .badge-rejected { background: #fee2e2; color: #991b1b; }
+    .badge-completed { background: #dbeafe; color: #1e40af; }
+    .badge-cancelled { background: #e5e7eb; color: #374151; }
+    .badge-default { background: #f3f4f6; color: #374151; }
+
+    .link-btn {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* Card View (Zero horizontal scroll, ideal for iPad portrait/landscape) */
+    .cards-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .cards-grid.show {
+      display: grid;
+    }
+
+    .record-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .record-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .record-code {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .record-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 2px 0 0 0;
+      word-break: break-word;
+    }
+
+    .kv-list {
+      display: grid;
+      grid-template-columns: 115px minmax(0, 1fr);
+      gap: 6px 10px;
+      font-size: 0.86rem;
+    }
+
+    .kv-key {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kv-val {
+      color: var(--text);
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    /* Loading & Empty States */
+    .state-box {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #e5e7eb;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 10px auto;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* iPad & Tablet Responsive Tweaks */
+    @media (max-width: 1024px) {
+      .container {
+        padding: 12px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .header h1 {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kv-list {
+        grid-template-columns: 100px minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>ระบบขอใช้สถานที่ภายในโรงเรียนชัยบาดาลวิทยา</h1>
+        <p>ข้อมูลจากตาราง <code>venue_usage_logs</code> (Supabase REST API)</p>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="btn btn-light" type="button">รีเฟรชข้อมูล</button>
+      </div>
+    </header>
+
+    <!-- แผงแสดง Error บนหน้าจอ -->
+    <section id="errorPanel" class="error-panel" role="alert" aria-live="assertive">
+      <div class="error-header">
+        <div>
+          <h2 id="errorTitle" class="error-title">เกิดข้อผิดพลาดในการโหลดข้อมูล</h2>
+          <div id="errorMeta" class="error-meta"></div>
+        </div>
+        <button id="closeErrorBtn" class="error-close" type="button">ปิด</button>
+      </div>
+      <pre id="errorDetail" class="error-detail"></pre>
+      <p id="errorHint" class="error-hint"></p>
+    </section>
+
+    <!-- แผงแจ้งเตือนกรณีไม่พบข้อมูล -->
+    <section id="noticePanel" class="notice-panel" role="status"></section>
+
+    <!-- สรุปจำนวนรายการ -->
+    <section class="stats-grid" aria-label="สรุปสถานะคำขอ">
+      <div class="stat-card">
+        <div class="stat-label">ทั้งหมด</div>
+        <div id="statTotal" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">รออนุมัติ</div>
+        <div id="statPending" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">อนุมัติแล้ว</div>
+        <div id="statApproved" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ใช้งานเสร็จแล้ว</div>
+        <div id="statCompleted" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ไม่อนุมัติ</div>
+        <div id="statRejected" class="stat-value">0</div>
+      </div>
+    </section>
+
+    <!-- แถบค้นหา กรอง และสลับมุมมอง -->
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <input
+          id="searchInput"
+          class="input"
+          type="search"
+          placeholder="ค้นหาเลขที่คำขอ, ผู้ขอใช้, สถานที่, กิจกรรม, เบอร์โทร..."
+          aria-label="ค้นหาข้อมูล"
+        />
+        <select id="statusFilter" class="select" aria-label="กรองตามสถานะ">
+          <option value="">ทุกสถานะ</option>
+          <option value="pending">รออนุมัติ (pending)</option>
+          <option value="approved">อนุมัติแล้ว (approved)</option>
+          <option value="completed">ใช้งานเสร็จแล้ว (completed)</option>
+          <option value="rejected">ไม่อนุมัติ (rejected)</option>
+          <option value="cancelled">ยกเลิก (cancelled)</option>
+        </select>
+      </div>
+      <div class="toolbar-right">
+        <button id="viewTableBtn" class="btn btn-outline active" type="button">มุมมองตาราง</button>
+        <button id="viewCardBtn" class="btn btn-outline" type="button">มุมมองการ์ด (พอดีจอ)</button>
+      </div>
+    </section>
+
+    <!-- สถานะกำลังโหลด -->
+    <div id="loadingBox" class="table-card state-box">
+      <div class="spinner"></div>
+      <div>กำลังดึงข้อมูลจาก Supabase...</div>
+    </div>
+
+    <!-- มุมมองตาราง (เลื่อนแนวนอนภายในกล่อง ไม่ล้นจอ iPad) -->
+    <section id="tableSection" class="table-card hidden">
+      <div class="table-meta-bar">
+        <span id="rowCountText">แสดง 0 รายการ</span>
+        <span>เลื่อนซ้าย-ขวาภายในตารางเพื่อดูครบทุกคอลัมน์ หรือกดสลับเป็น "มุมมองการ์ด"</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="sticky-col col-narrow">เลขที่คำขอ<br><small class="muted">request_code</small></th>
+              <th class="col-narrow">สถานะ<br><small class="muted">status</small></th>
+              <th class="col-narrow">วันที่ใช้<br><small class="muted">usage_date</small></th>
+              <th class="col-narrow">เวลาเริ่ม<br><small class="muted">start_time</small></th>
+              <th class="col-narrow">เวลาสิ้นสุด<br><small class="muted">end_time</small></th>
+              <th class="col-med">สถานที่<br><small class="muted">venue_name</small></th>
+              <th class="col-wide">ชื่อกิจกรรม<br><small class="muted">activity_name</small></th>
+              <th class="col-wide">รายละเอียดการใช้งาน<br><small class="muted">usage_detail</small></th>
+              <th class="col-narrow text-center">จำนวน (คน)<br><small class="muted">attendee_count</small></th>
+              <th class="col-wide">อุปกรณ์ที่ขอใช้<br><small class="muted">equipment_list</small></th>
+              <th class="col-med">ผู้ขอใช้<br><small class="muted">requester_name</small></th>
+              <th class="col-med">กลุ่มสาระ/ฝ่ายงาน<br><small class="muted">department</small></th>
+              <th class="col-narrow">เบอร์โทร<br><small class="muted">phone</small></th>
+              <th class="col-narrow">ไฟล์แนบ<br><small class="muted">attachment_url</small></th>
+              <th class="col-med">ผู้อนุมัติ<br><small class="muted">approver_name</small></th>
+              <th class="col-wide">หมายเหตุ/ตรวจรับ<br><small class="muted">return_note</small></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- มุมมองการ์ด (พอดีหน้าจอ iPad ไม่ต้องเลื่อนซ้ายขวา) -->
+    <section id="cardsSection" class="cards-grid"></section>
+  </div>
+
+  <script>
+    (function () {
+      const SUPABASE_REST_URL = 'https://nnlhagorykgsnymnwqsk.supabase.co/rest/v1/';
+      const SUPABASE_API_KEY = 'sb_publishable_GBKa6_nlA2h2Lnp8rakl3w_eyv-4iM7';
+      const TABLE_NAME = 'venue_usage_logs';
+      const COLUMNS = [
+        'phone',
+        'request_code',
+        'requester_name',
+        'department',
+        'venue_name',
+        'equipment_list',
+        'activity_name',
+        'usage_detail',
+        'attendee_count',
+        'usage_date',
+        'start_time',
+        'end_time',
+        'attachment_url',
+        'status',
+        'approver_name',
+        'return_note'
+      ];
+
+      let allRows = [];
+      let currentView = 'table';
+
+      const els = {
+        refreshBtn: document.getElementById('refreshBtn'),
+        errorPanel: document.getElementById('errorPanel'),
+        errorTitle: document.getElementById('errorTitle'),
+        errorMeta: document.getElementById('errorMeta'),
+        errorDetail: document.getElementById('errorDetail'),
+        errorHint: document.getElementById('errorHint'),
+        closeErrorBtn: document.getElementById('closeErrorBtn'),
+        noticePanel: document.getElementById('noticePanel'),
+        loadingBox: document.getElementById('loadingBox'),
+        tableSection: document.getElementById('tableSection'),
+        tableBody: document.getElementById('tableBody'),
+        cardsSection: document.getElementById('cardsSection'),
+        rowCountText: document.getElementById('rowCountText'),
+        searchInput: document.getElementById('searchInput'),
+        statusFilter: document.getElementById('statusFilter'),
+        viewTableBtn: document.getElementById('viewTableBtn'),
+        viewCardBtn: document.getElementById('viewCardBtn'),
+        statTotal: document.getElementById('statTotal'),
+        statPending: document.getElementById('statPending'),
+        statApproved: document.getElementById('statApproved'),
+        statCompleted: document.getElementById('statCompleted'),
+        statRejected: document.getElementById('statRejected')
+      };
+
+      function escapeHtml(value) {
+        if (value === null || value === undefined) return '';
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function displayText(value) {
+        if (value === null || value === undefined || String(value).trim() === '') {
+          return '<span class="muted">-</span>';
+        }
+        return escapeHtml(value);
+      }
+
+      function formatTime(value) {
+        if (!value) return '-';
+        const str = String(value);
+        return str.length >= 5 ? str.slice(0, 5) : str;
+      }
+
+      function renderStatusBadge(status) {
+        const key = String(status || '').toLowerCase().trim();
+        const map = {
+          pending: { label: 'รออนุมัติ', cls: 'badge-pending' },
+          approved: { label: 'อนุมัติแล้ว', cls: 'badge-approved' },
+          rejected: { label: 'ไม่อนุมัติ', cls: 'badge-rejected' },
+          completed: { label: 'ใช้งานเสร็จแล้ว', cls: 'badge-completed' },
+          cancelled: { label: 'ยกเลิก', cls: 'badge-cancelled' }
+        };
+        const item = map[key] || { label: status || '-', cls: 'badge-default' };
+        return '<span class="badge ' + item.cls + '">' + escapeHtml(item.label) + '</span>';
+      }
+
+      function renderAttachment(url) {
+        if (!url || typeof url !== 'string') {
+          return '<span class="muted">-</span>';
+        }
+        const trimmed = url.trim();
+        if (/^https?:\/\//i.test(trimmed)) {
+          const safeUrl = escapeHtml(trimmed);
+          return '<a class="link-btn" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">เปิดไฟล์</a>';
+        }
+        return escapeHtml(trimmed);
+      }
+
+      function showError(title, meta, detail, hint) {
+        els.errorTitle.textContent = title;
+        els.errorMeta.textContent = meta || '';
+        els.errorDetail.textContent = detail || '';
+        els.errorHint.textContent = hint || '';
+        els.errorPanel.classList.add('show');
+      }
+
+      function hideError() {
+        els.errorPanel.classList.remove('show');
+      }
+
+      function showNotice(message) {
+        els.noticePanel.textContent = message;
+        els.noticePanel.classList.add('show');
+      }
+
+      function hideNotice() {
+        els.noticePanel.classList.remove('show');
+      }
+
+      function updateStats(rows) {
+        let pending = 0;
+        let approved = 0;
+        let completed = 0;
+        let rejected = 0;
+
+        for (let i = 0; i < rows.length; i++) {
+          const st = String(rows[i].status || '').toLowerCase().trim();
+          if (st === 'pending') pending++;
+          else if (st === 'approved') approved++;
+          else if (st === 'completed') completed++;
+          else if (st === 'rejected') rejected++;
+        }
+
+        els.statTotal.textContent = rows.length;
+        els.statPending.textContent = pending;
+        els.statApproved.textContent = approved;
+        els.statCompleted.textContent = completed;
+        els.statRejected.textContent = rejected;
+      }
+
+      function getFilteredRows() {
+        const keyword = els.searchInput.value.trim().toLowerCase();
+        const statusVal = els.statusFilter.value.trim().toLowerCase();
+
+        return allRows.filter(function (row) {
+          if (statusVal && String(row.status || '').toLowerCase().trim() !== statusVal) {
+            return false;
+          }
+          if (!keyword) return true;
+
+          return COLUMNS.some(function (col) {
+            const val = row[col];
+            return val !== null && val !== undefined && String(val).toLowerCase().indexOf(keyword) !== -1;
+          });
+        });
+      }
+
+      function renderData() {
+        const rows = getFilteredRows();
+        els.rowCountText.textContent = 'แสดง ' + rows.length + ' จากทั้งหมด ' + allRows.length + ' รายการ';
+
+        if (rows.length === 0) {
+          els.tableBody.innerHTML =
+            '<tr><td colspan="16" class="state-box">ไม่พบรายการที่ตรงกับเงื่อนไข</td></tr>';
+          els.cardsSection.innerHTML =
+            '<div class="table-card state-box" style="grid-column: 1 / -1;">ไม่พบรายการที่ตรงกับเงื่อนไข</div>';
+        } else {
+          // Table rows
+          els.tableBody.innerHTML = rows.map(function (r) {
+            return (
+              '<tr>' +
+                '<td class="sticky-col col-narrow"><strong>' + displayText(r.request_code) + '</strong></td>' +
+                '<td class="col-narrow">' + renderStatusBadge(r.status) + '</td>' +
+                '<td class="col-narrow">' + displayText(r.usage_date) + '</td>' +
+                '<td class="col-narrow">' + escapeHtml(formatTime(r.start_time)) + '</td>' +
+                '<td class="col-narrow">' + escapeHtml(formatTime(r.end_time)) + '</td>' +
+                '<td class="col-med">' + displayText(r.venue_name) + '</td>' +
+                '<td class="col-wide"><strong>' + displayText(r.activity_name) + '</strong></td>' +
+                '<td class="col-wide">' + displayText(r.usage_detail) + '</td>' +
+                '<td class="col-narrow text-center">' + displayText(r.attendee_count) + '</td>' +
+                '<td class="col-wide">' + displayText(r.equipment_list) + '</td>' +
+                '<td class="col-med">' + displayText(r.requester_name) + '</td>' +
+                '<td class="col-med">' + displayText(r.department) + '</td>' +
+                '<td class="col-narrow">' + displayText(r.phone) + '</td>' +
+                '<td class="col-narrow">' + renderAttachment(r.attachment_url) + '</td>' +
+                '<td class="col-med">' + displayText(r.approver_name) + '</td>' +
+                '<td class="col-wide">' + displayText(r.return_note) + '</td>' +
+              '</tr>'
+            );
+          }).join('');
+
+          // Cards view
+          els.cardsSection.innerHTML = rows.map(function (r) {
+            const timeRange = formatTime(r.start_time) + ' - ' + formatTime(r.end_time);
+            return (
+              '<article class="record-card">' +
+                '<div class="record-card-head">' +
+                  '<div>' +
+                    '<div class="record-code">' + displayText(r.request_code) + '</div>' +
+                    '<div class="record-title">' + displayText(r.activity_name) + '</div>' +
+                  '</div>' +
+                  '<div>' + renderStatusBadge(r.status) + '</div>' +
+                '</div>' +
+                '<div class="kv-list">' +
+                  '<div class="kv-key">สถานที่</div><div class="kv-val">' + displayText(r.venue_name) + '</div>' +
+                  '<div class="kv-key">วันและเวลา</div><div class="kv-val">' + displayText(r.usage_date) + ' (' + escapeHtml(timeRange) + ')</div>' +
+                  '<div class="kv-key">ผู้ขอใช้</div><div class="kv-val">' + displayText(r.requester_name) + '</div>' +
+                  '<div class="kv-key">กลุ่มสาระ/ฝ่าย</div><div class="kv-val">' + displayText(r.department) + '</div>' +
+                  '<div class="kv-key">เบอร์โทร</div><div class="kv-val">' + displayText(r.phone) + '</div>' +
+                  '<div class="kv-key">จำนวนคน</div><div class="kv-val">' + displayText(r.attendee_count) + '</div>' +
+                  '<div class="kv-key">รายละเอียด</div><div class="kv-val">' + displayText(r.usage_detail) + '</div>' +
+                  '<div class="kv-key">อุปกรณ์</div><div class="kv-val">' + displayText(r.equipment_list) + '</div>' +
+                  '<div class="kv-key">ไฟล์แนบ</div><div class="kv-val">' + renderAttachment(r.attachment_url) + '</div>' +
+                  '<div class="kv-key">ผู้อนุมัติ</div><div class="kv-val">' + displayText(r.approver_name) + '</div>' +
+                  '<div class="kv-key">หมายเหตุ</div><div class="kv-val">' + displayText(r.return_note) + '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+        }
+
+        applyViewMode();
+      }
+
+      function applyViewMode() {
+        if (currentView === 'table') {
+          els.tableSection.classList.remove('hidden');
+          els.cardsSection.classList.remove('show');
+          els.viewTableBtn.classList.add('active');
+          els.viewCardBtn.classList.remove('active');
+        } else {
+          els.tableSection.classList.add('hidden');
+          els.cardsSection.classList.add('show');
+          els.viewTableBtn.classList.remove('active');
+          els.viewCardBtn.classList.add('active');
+        }
+      }
+
+      function getHintForStatus(status) {
+        if (status === 401 || status === 403) {
+          return 'คำแนะนำ: ตรวจสอบคีย์สาธารณะ (apikey) และตรวจสอบสิทธิ์การอ่าน (RLS Policy สำหรับ SELECT) ของตาราง venue_usage_logs ใน Supabase';
+        }
+        if (status === 404) {
+          return 'คำแนะนำ: ไม่พบตาราง venue_usage_logs หรือ URL โปรเจกต์ไม่ถูกต้อง กรุณาตรวจสอบชื่อตารางใน Supabase Table Editor';
+        }
+        if (status === 400) {
+          return 'คำแนะนำ: ชื่อคอลัมน์ในฐานข้อมูลอาจไม่ตรงกับที่ระบุในหน้าเว็บ กรุณาตรวจสอบสะกดชื่อคอลัมน์ทั้งหมด';
+        }
+        return 'คำแนะนำ: ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต สถานะโปรเจกต์ Supabase และการตั้งค่า RLS Policy ของตาราง';
+      }
+
+      async function loadVenueUsageLogs() {
+        hideError();
+        hideNotice();
+        els.refreshBtn.disabled = true;
+        els.loadingBox.classList.remove('hidden');
+        els.tableSection.classList.add('hidden');
+        els.cardsSection.classList.remove('show');
+
+        const endpoint = SUPABASE_REST_URL + TABLE_NAME + '?select=' + encodeURIComponent(COLUMNS.join(','));
+        const timestamp = new Date().toLocaleString('th-TH');
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'GET',
+            headers: {
+              'apikey': SUPABASE_API_KEY,
+              'Accept': 'application/json'
+            }
+          });
+
+          const rawText = await response.text();
+          let parsed = null;
+          try {
+            parsed = rawText ? JSON.parse(rawText) : null;
+          } catch (parseErr) {
+            parsed = null;
+          }
+
+          if (!response.ok) {
+            const detailText = parsed
+              ? JSON.stringify(parsed, null, 2)
+              : (rawText || 'ไม่มีข้อความรายละเอียดจากเซิร์ฟเวอร์');
+
+            showError(
+              'ไม่สามารถดึงข้อมูลจาก Supabase ได้ (HTTP ' + response.status + ')',
+              'เวลา: ' + timestamp + ' | Endpoint: ' + endpoint,
+              detailText,
+              getHintForStatus(response.status)
+            );
+            allRows = [];
+            updateStats(allRows);
+            renderData();
+            return;
+          }
+
+          if (!Array.isArray(parsed)) {
+            showError(
+              'รูปแบบข้อมูลที่ได้รับไม่ถูกต้อง',
+              'เวลา: ' + timestamp + ' | คาดหวัง JSON Array',
+              rawText || '(ค่าว่าง)',
+              'คำแนะนำ: ตรวจสอบว่า URL ชี้ไปยัง REST endpoint ของตารางโดยตรง'
+            );
+            allRows = [];
+            updateStats(allRows);
+            renderData();
+            return;
+          }
+
+          // เรียงลำดับฝั่งไคลเอนต์ตามวันที่ล่าสุดและเวลาเริ่มต้น
+          allRows = parsed.sort(function (a, b) {
+            const dateA = String(a.usage_date || '');
+            const dateB = String(b.usage_date || '');
+            if (dateA !== dateB) return dateB.localeCompare(dateA);
+            return String(a.start_time || '').localeCompare(String(b.start_time || ''));
+          });
+
+          updateStats(allRows);
+          renderData();
+
+          if (allRows.length === 0) {
+            showNotice(
+              'เชื่อมต่อ Supabase สำเร็จ แต่พบ 0 รายการ — หากเพิ่มข้อมูลในตารางแล้วแต่ยังไม่แสดง ให้ตรวจสอบว่าปิด RLS หรือสร้าง Policy อนุญาต SELECT สำหรับ public/anon แล้วหรือยัง'
+            );
+          }
+        } catch (err) {
+          showError(
+            'เกิดข้อผิดพลาดในการเชื่อมต่อเครือข่าย (Network / Fetch Error)',
+            'เวลา: ' + timestamp + ' | Endpoint: ' + endpoint,
+            (err && err.stack) ? err.stack : String(err),
+            'คำแนะนำ: ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต หรือดูว่าโปรเจกต์ Supabase อยู่ในสถานะ Active (ไม่ได้ถูก Pause)'
+          );
+          allRows = [];
+          updateStats(allRows);
+          renderData();
+        } finally {
+          els.loadingBox.classList.add('hidden');
+          els.refreshBtn.disabled = false;
+        }
+      }
+
+      // Event listeners
+      els.refreshBtn.addEventListener('click', loadVenueUsageLogs);
+      els.closeErrorBtn.addEventListener('click', hideError);
+      els.searchInput.addEventListener('input', renderData);
+      els.statusFilter.addEventListener('change', renderData);
+
+      els.viewTableBtn.addEventListener('click', function () {
+        currentView = 'table';
+        applyViewMode();
+      });
+
+      els.viewCardBtn.addEventListener('click', function () {
+        currentView = 'card';
+        applyViewMode();
+      });
+
+      // โหลดข้อมูลทันทีเมื่อเปิดหน้าเว็บ
+      loadVenueUsageLogs();
+    })();
+  </script>
+</body>
+</html>
