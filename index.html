@@ -14,15 +14,18 @@
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
       --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --danger: #dc2626;
       --danger-bg: #fef2f2;
       --danger-border: #fecaca;
       --danger-text: #991b1b;
+      --warn: #d97706;
       --warn-bg: #fffbeb;
       --warn-border: #fde68a;
       --warn-text: #92400e;
-      --success-bg: #ecfdf5;
-      --success-text: #065f46;
-      --info-bg: #eff6ff;
+      --info-bg: #dbeafe;
       --info-text: #1e40af;
       --radius: 12px;
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
@@ -48,7 +51,7 @@
 
     .container {
       width: 100%;
-      max-width: 1400px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -58,8 +61,8 @@
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #ffffff;
       border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
@@ -70,13 +73,13 @@
 
     .header h1 {
       margin: 0 0 4px 0;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       line-height: 1.3;
     }
 
     .header p {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       opacity: 0.9;
     }
 
@@ -87,25 +90,72 @@
       align-items: center;
     }
 
+    /* Main Navigation Tabs */
+    .main-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 11px 12px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      text-align: center;
+    }
+
+    .nav-tab:hover {
+      background: #f1f5f9;
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
     /* Buttons */
     .btn {
       appearance: none;
       border: 1px solid transparent;
       border-radius: 8px;
-      padding: 9px 14px;
+      padding: 9px 15px;
+      min-height: 40px;
       font-size: 0.9rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      text-decoration: none;
       transition: background-color 0.15s ease, opacity 0.15s ease;
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      min-height: 36px;
+      font-size: 0.84rem;
     }
 
     .btn-light {
@@ -115,6 +165,30 @@
 
     .btn-light:hover:not(:disabled) {
       background: #f1f5f9;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-ghost-light:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
     }
 
     .btn-outline {
@@ -133,24 +207,25 @@
       border-color: #93c5fd;
     }
 
-    .btn-danger {
-      background: #dc2626;
-      color: #ffffff;
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border-color: #fca5a5;
     }
 
-    .btn-danger:hover:not(:disabled) {
-      background: #b91c1c;
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-bg);
     }
 
-    /* Error Panel */
+    /* Error & Notice Panels */
     .error-panel {
       display: none;
       background: var(--danger-bg);
       border: 1px solid var(--danger-border);
-      border-left: 5px solid #dc2626;
+      border-left: 5px solid var(--danger);
       color: var(--danger-text);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px 16px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
@@ -163,7 +238,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 8px;
     }
 
@@ -174,8 +249,8 @@
     }
 
     .error-meta {
-      font-size: 0.85rem;
-      margin: 4px 0 10px 0;
+      font-size: 0.84rem;
+      margin: 4px 0 8px 0;
     }
 
     .error-detail {
@@ -184,40 +259,28 @@
       border-radius: 8px;
       padding: 10px 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       white-space: pre-wrap;
       word-break: break-word;
       overflow-x: auto;
-      max-height: 220px;
-      margin: 0 0 10px 0;
+      max-height: 200px;
+      margin: 0 0 8px 0;
       color: #7f1d1d;
     }
 
     .error-hint {
       font-size: 0.85rem;
       margin: 0;
-      color: #7f1d1d;
     }
 
-    .error-close {
-      background: transparent;
-      border: 1px solid #fca5a5;
-      color: #991b1b;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    /* Notice Panel (Empty / RLS hint) */
     .notice-panel {
       display: none;
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
-      border-left: 5px solid #d97706;
+      border-left: 5px solid var(--warn);
       color: var(--warn-text);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 13px 16px;
       margin-bottom: 16px;
       font-size: 0.9rem;
     }
@@ -231,7 +294,7 @@
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .stat-card {
@@ -251,16 +314,15 @@
     .stat-value {
       font-size: 1.35rem;
       font-weight: 700;
-      color: var(--text);
     }
 
-    /* Toolbar */
+    /* Toolbar & Inputs */
     .toolbar {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 12px 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
@@ -273,26 +335,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      flex: 1 1 320px;
-    }
-
-    .input, .select {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      background: #ffffff;
-      color: var(--text);
-      min-width: 0;
-    }
-
-    .input {
-      flex: 1 1 220px;
-    }
-
-    .select {
-      flex: 0 1 180px;
+      flex: 1 1 340px;
     }
 
     .toolbar-right {
@@ -302,7 +345,39 @@
       align-items: center;
     }
 
-    /* Table Card - Strictly contained inside viewport */
+    .input, .select, .textarea {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+      min-width: 0;
+      width: 100%;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--primary);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .toolbar .input {
+      flex: 1 1 210px;
+      width: auto;
+    }
+
+    .toolbar .select {
+      flex: 0 1 180px;
+      width: auto;
+    }
+
+    /* Table View (Strictly bounded inside viewport) */
     .table-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -322,7 +397,7 @@
       padding: 10px 14px;
       border-bottom: 1px solid var(--border);
       background: #f8fafc;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -336,7 +411,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1320px;
+      min-width: 1280px;
       font-size: 0.86rem;
     }
 
@@ -363,7 +438,6 @@
       background: #f8fafc;
     }
 
-    /* Sticky first column for easy horizontal reading on iPad */
     th.sticky-col,
     td.sticky-col {
       position: sticky;
@@ -387,7 +461,7 @@
     .col-wide { min-width: 180px; max-width: 260px; }
     .text-center { text-align: center; }
 
-    /* Status Badges */
+    /* Badges */
     .badge {
       display: inline-block;
       padding: 3px 9px;
@@ -415,11 +489,7 @@
       text-decoration: underline;
     }
 
-    .muted {
-      color: var(--muted);
-    }
-
-    /* Card View (Zero horizontal scroll, ideal for iPad portrait/landscape) */
+    /* Card View */
     .cards-grid {
       display: none;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -435,7 +505,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 15px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -455,7 +525,7 @@
     .record-code {
       font-weight: 700;
       color: var(--primary);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .record-title {
@@ -467,9 +537,9 @@
 
     .kv-list {
       display: grid;
-      grid-template-columns: 115px minmax(0, 1fr);
+      grid-template-columns: 112px minmax(0, 1fr);
       gap: 6px 10px;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
     }
 
     .kv-key {
@@ -483,7 +553,274 @@
       overflow-wrap: anywhere;
     }
 
-    /* Loading & Empty States */
+    /* Booking Form Tab */
+    .form-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-section-title {
+      margin: 0 0 14px 0;
+      font-size: 1.04rem;
+      color: #1e3a8a;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .req-star {
+      color: var(--danger);
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .equip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .equip-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .equip-chip input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      margin: 0;
+    }
+
+    .conflict-box {
+      display: none;
+      margin-top: 12px;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .conflict-box.danger {
+      display: block;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .conflict-box.warn {
+      display: block;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .conflict-box.ok {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--success-text);
+    }
+
+    .success-banner {
+      display: none;
+      background: var(--success-bg);
+      border: 1px solid #6ee7b7;
+      border-left: 5px solid var(--success);
+      color: var(--success-text);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .success-banner.show {
+      display: block;
+    }
+
+    .success-code-pill {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px dashed #10b981;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #047857;
+      margin: 8px 0;
+    }
+
+    .form-submit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* Track Status Tab */
+    .track-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .track-search-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .track-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .track-search-row .input {
+      flex: 1 1 260px;
+      width: auto;
+    }
+
+    .recent-chip-wrap {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .chip-btn {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: #dbeafe;
+    }
+
+    /* Progress Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 6px 0;
+    }
+
+    .step-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f9fafb;
+    }
+
+    .step-item.done {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .step-item.active {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #92400e;
+      font-weight: 700;
+    }
+
+    .step-item.rejected {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+      font-weight: 700;
+    }
+
+    .track-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.87rem;
+    }
+
+    .note-box.reject {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    /* Loading & Empty */
     .state-box {
       text-align: center;
       padding: 36px 16px;
@@ -504,11 +841,101 @@
       to { transform: rotate(360deg); }
     }
 
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 1200;
+      background: #065f46;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      font-weight: 600;
+      font-size: 0.92rem;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
     .hidden {
       display: none !important;
     }
 
-    /* iPad & Tablet Responsive Tweaks */
+    /* Printable Slip (Hidden on screen, shown only when printing) */
+    #printSheet {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .container, .toast {
+        display: none !important;
+      }
+
+      #printSheet {
+        display: block !important;
+        padding: 16px 24px;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .print-title {
+        text-align: center;
+        margin-bottom: 16px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+      }
+
+      .print-title h2 {
+        margin: 0 0 4px 0;
+        font-size: 18px;
+      }
+
+      .print-table {
+        width: 100%;
+        min-width: 0;
+        border-collapse: collapse;
+        margin-bottom: 24px;
+      }
+
+      .print-table th, .print-table td {
+        border: 1px solid #333;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .print-table th {
+        width: 30%;
+        background: #f3f4f6;
+      }
+
+      .print-signs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        margin-top: 36px;
+        text-align: center;
+      }
+    }
+
+    /* Responsive for iPad & Mobile */
     @media (max-width: 1024px) {
       .container {
         padding: 12px;
@@ -523,9 +950,23 @@
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid, .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .main-nav {
+        gap: 6px;
+        padding: 6px;
+      }
+
+      .nav-tab {
+        font-size: 0.84rem;
+        padding: 9px 6px;
       }
 
       .cards-grid {
@@ -533,31 +974,50 @@
       }
 
       .kv-list {
-        grid-template-columns: 100px minmax(0, 1fr);
+        grid-template-columns: 98px minmax(0, 1fr);
+      }
+
+      .stepper {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- Header -->
     <header class="header">
       <div>
         <h1>ระบบขอใช้สถานที่ภายในโรงเรียนชัยบาดาลวิทยา</h1>
-        <p>ข้อมูลจากตาราง <code>venue_usage_logs</code> (Supabase REST API)</p>
+        <p>ตรวจสอบคิวว่าง ยื่นคำขอใช้สถานที่ และติดตามสถานะการอนุมัติ</p>
       </div>
       <div class="header-actions">
+        <a href="admin.html" class="btn btn-ghost-light">สำหรับเจ้าหน้าที่</a>
         <button id="refreshBtn" class="btn btn-light" type="button">รีเฟรชข้อมูล</button>
       </div>
     </header>
+
+    <!-- 3 แท็บหลักสำหรับครู -->
+    <nav class="main-nav" role="tablist" aria-label="เมนูหลักระบบขอใช้สถานที่">
+      <button id="tabBtnSchedule" class="nav-tab active" type="button" role="tab" aria-selected="true" data-main-tab="schedule">
+        1. ตารางคิวสถานที่
+      </button>
+      <button id="tabBtnBook" class="nav-tab" type="button" role="tab" aria-selected="false" data-main-tab="book">
+        2. ขอใช้สถานที่
+      </button>
+      <button id="tabBtnTrack" class="nav-tab" type="button" role="tab" aria-selected="false" data-main-tab="track">
+        3. เช็กสถานะคำขอ
+      </button>
+    </nav>
 
     <!-- แผงแสดง Error บนหน้าจอ -->
     <section id="errorPanel" class="error-panel" role="alert" aria-live="assertive">
       <div class="error-header">
         <div>
-          <h2 id="errorTitle" class="error-title">เกิดข้อผิดพลาดในการโหลดข้อมูล</h2>
+          <h2 id="errorTitle" class="error-title">เกิดข้อผิดพลาด</h2>
           <div id="errorMeta" class="error-meta"></div>
         </div>
-        <button id="closeErrorBtn" class="error-close" type="button">ปิด</button>
+        <button id="closeErrorBtn" class="btn btn-outline btn-sm" type="button">ปิด</button>
       </div>
       <pre id="errorDetail" class="error-detail"></pre>
       <p id="errorHint" class="error-hint"></p>
@@ -566,97 +1026,275 @@
     <!-- แผงแจ้งเตือนกรณีไม่พบข้อมูล -->
     <section id="noticePanel" class="notice-panel" role="status"></section>
 
-    <!-- สรุปจำนวนรายการ -->
-    <section class="stats-grid" aria-label="สรุปสถานะคำขอ">
-      <div class="stat-card">
-        <div class="stat-label">ทั้งหมด</div>
-        <div id="statTotal" class="stat-value">0</div>
+    <!-- ==================== แท็บ 1: ตารางคิวสถานที่ ==================== -->
+    <main id="panelSchedule">
+      <section class="stats-grid" aria-label="สรุปสถานะคำขอ">
+        <div class="stat-card">
+          <div class="stat-label">ทั้งหมด</div>
+          <div id="statTotal" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">รออนุมัติ</div>
+          <div id="statPending" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">อนุมัติแล้ว</div>
+          <div id="statApproved" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">ใช้งานเสร็จแล้ว</div>
+          <div id="statCompleted" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">ไม่อนุมัติ</div>
+          <div id="statRejected" class="stat-value">0</div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="toolbar-left">
+          <input
+            id="searchInput"
+            class="input"
+            type="search"
+            placeholder="ค้นหาเลขที่คำขอ, ผู้ขอใช้, สถานที่, กิจกรรม..."
+            aria-label="ค้นหาข้อมูล"
+          />
+          <select id="venueFilter" class="select" aria-label="กรองตามสถานที่">
+            <option value="">ทุกสถานที่</option>
+          </select>
+          <select id="statusFilter" class="select" aria-label="กรองตามสถานะ">
+            <option value="">ทุกสถานะ</option>
+            <option value="pending">รออนุมัติ (pending)</option>
+            <option value="approved">อนุมัติแล้ว (approved)</option>
+            <option value="completed">ใช้งานเสร็จแล้ว (completed)</option>
+            <option value="rejected">ไม่อนุมัติ (rejected)</option>
+            <option value="cancelled">ยกเลิก (cancelled)</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <button id="viewTableBtn" class="btn btn-outline active" type="button">มุมมองตาราง</button>
+          <button id="viewCardBtn" class="btn btn-outline" type="button">มุมมองการ์ด</button>
+        </div>
+      </section>
+
+      <div id="loadingBox" class="table-card state-box">
+        <div class="spinner"></div>
+        <div>กำลังดึงข้อมูลจาก Supabase...</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">รออนุมัติ</div>
-        <div id="statPending" class="stat-value">0</div>
+
+      <section id="tableSection" class="table-card hidden">
+        <div class="table-meta-bar">
+          <span id="rowCountText">แสดง 0 รายการ</span>
+          <span>เลื่อนซ้าย-ขวาภายในตารางเพื่อดูครบทุกคอลัมน์ หรือสลับเป็น "มุมมองการ์ด"</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="sticky-col col-narrow">เลขที่คำขอ<br><small class="muted">request_code</small></th>
+                <th class="col-narrow">สถานะ<br><small class="muted">status</small></th>
+                <th class="col-narrow">วันที่ใช้<br><small class="muted">usage_date</small></th>
+                <th class="col-narrow">เวลาเริ่ม<br><small class="muted">start_time</small></th>
+                <th class="col-narrow">เวลาสิ้นสุด<br><small class="muted">end_time</small></th>
+                <th class="col-med">สถานที่<br><small class="muted">venue_name</small></th>
+                <th class="col-wide">ชื่อกิจกรรม<br><small class="muted">activity_name</small></th>
+                <th class="col-wide">รายละเอียดการใช้งาน<br><small class="muted">usage_detail</small></th>
+                <th class="col-narrow text-center">จำนวน (คน)<br><small class="muted">attendee_count</small></th>
+                <th class="col-wide">อุปกรณ์ที่ขอใช้<br><small class="muted">equipment_list</small></th>
+                <th class="col-med">ผู้ขอใช้<br><small class="muted">requester_name</small></th>
+                <th class="col-med">กลุ่มสาระ/ฝ่ายงาน<br><small class="muted">department</small></th>
+                <th class="col-narrow">เบอร์โทร<br><small class="muted">phone</small></th>
+                <th class="col-narrow">ไฟล์แนบ<br><small class="muted">attachment_url</small></th>
+                <th class="col-med">ผู้อนุมัติ<br><small class="muted">approver_name</small></th>
+                <th class="col-wide">หมายเหตุ/ตรวจรับ<br><small class="muted">return_note</small></th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cardsSection" class="cards-grid"></section>
+    </main>
+
+    <!-- ==================== แท็บ 2: ฟอร์มขอใช้สถานที่ ==================== -->
+    <section id="panelBook" class="form-wrap hidden">
+      <!-- แถบแจ้งผลบันทึกสำเร็จ -->
+      <div id="bookingSuccessBanner" class="success-banner" role="status">
+        <strong>ส่งคำขอใช้สถานที่เรียบร้อยแล้ว!</strong>
+        <div>กรุณาเก็บเลขที่คำขอนี้ไว้สำหรับติดตามผลการอนุมัติ:</div>
+        <div id="createdRequestCode" class="success-code-pill">-</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+          <button id="copyCodeBtn" class="btn btn-outline btn-sm" type="button">คัดลอกเลขที่คำขอ</button>
+          <button id="goTrackCreatedBtn" class="btn btn-primary btn-sm" type="button">ไปหน้าเช็กสถานะ</button>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">อนุมัติแล้ว</div>
-        <div id="statApproved" class="stat-value">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">ใช้งานเสร็จแล้ว</div>
-        <div id="statCompleted" class="stat-value">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">ไม่อนุมัติ</div>
-        <div id="statRejected" class="stat-value">0</div>
-      </div>
+
+      <form id="bookingForm" novalidate>
+        <!-- ส่วนที่ 1: ข้อมูลผู้ขอใช้ -->
+        <div class="form-section" style="margin-bottom: 14px;">
+          <h2 class="form-section-title">1. ข้อมูลผู้ขอใช้สถานที่</h2>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fRequesterName">ชื่อ-นามสกุลผู้ขอใช้ <span class="req-star">*</span></label>
+              <input id="fRequesterName" class="input" type="text" required placeholder="เช่น นางสาวสมศรี ใจดี" />
+            </div>
+
+            <div class="form-field">
+              <label for="fPhone">เบอร์โทรศัพท์ติดต่อ <span class="req-star">*</span></label>
+              <input id="fPhone" class="input" type="tel" inputmode="numeric" required placeholder="เช่น 0812345678" />
+              <span class="field-hint">ระบบจะตัดขีด (-) และช่องว่างออกให้โดยอัตโนมัติ</span>
+            </div>
+
+            <div class="form-field">
+              <label for="fDepartment">กลุ่มสาระการเรียนรู้ / ฝ่ายงาน <span class="req-star">*</span></label>
+              <select id="fDepartment" class="select" required>
+                <option value="">-- เลือกกลุ่มสาระฯ / ฝ่ายงาน --</option>
+                <option value="กลุ่มสาระการเรียนรู้ภาษาไทย">กลุ่มสาระการเรียนรู้ภาษาไทย</option>
+                <option value="กลุ่มสาระการเรียนรู้คณิตศาสตร์">กลุ่มสาระการเรียนรู้คณิตศาสตร์</option>
+                <option value="กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี">กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</option>
+                <option value="กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม">กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม</option>
+                <option value="กลุ่มสาระการเรียนรู้สุขศึกษาและพลศึกษา">กลุ่มสาระการเรียนรู้สุขศึกษาและพลศึกษา</option>
+                <option value="กลุ่มสาระการเรียนรู้ศิลปะ">กลุ่มสาระการเรียนรู้ศิลปะ</option>
+                <option value="กลุ่มสาระการเรียนรู้การงานอาชีพ">กลุ่มสาระการเรียนรู้การงานอาชีพ</option>
+                <option value="กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ">กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ</option>
+                <option value="กิจกรรมพัฒนาผู้เรียน / แนะแนว">กิจกรรมพัฒนาผู้เรียน / แนะแนว</option>
+                <option value="กลุ่มบริหารวิชาการ">กลุ่มบริหารวิชาการ</option>
+                <option value="กลุ่มบริหารงบประมาณ">กลุ่มบริหารงบประมาณ</option>
+                <option value="กลุ่มบริหารงานบุคคล">กลุ่มบริหารงานบุคคล</option>
+                <option value="กลุ่มบริหารทั่วไป / กิจการนักเรียน">กลุ่มบริหารทั่วไป / กิจการนักเรียน</option>
+                <option value="__other__">อื่น ๆ (ระบุเอง)</option>
+              </select>
+            </div>
+
+            <div id="fDepartmentOtherWrap" class="form-field hidden">
+              <label for="fDepartmentOther">ระบุชื่อฝ่ายงาน / ชุมนุม <span class="req-star">*</span></label>
+              <input id="fDepartmentOther" class="input" type="text" placeholder="ระบุชื่อฝ่ายงานหรือชุมนุม" />
+            </div>
+          </div>
+        </div>
+
+        <!-- ส่วนที่ 2: สถานที่และวันเวลา -->
+        <div class="form-section" style="margin-bottom: 14px;">
+          <h2 class="form-section-title">2. สถานที่และวันเวลาที่ขอใช้</h2>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fVenue">สถานที่ที่ขอใช้ <span class="req-star">*</span></label>
+              <select id="fVenue" class="select" required>
+                <option value="">-- เลือกสถานที่ --</option>
+                <option value="หอประชุมใหญ่">หอประชุมใหญ่</option>
+                <option value="หอประชุมเล็ก">หอประชุมเล็ก</option>
+                <option value="ห้องประชุมหลวงพ่อจอมฯ (อาคาร 6)">ห้องประชุมหลวงพ่อจอมฯ (อาคาร 6)</option>
+                <option value="ห้องประชุมหลวงพ่อคูณฯ (ห้องโสต)">ห้องประชุมหลวงพ่อคูณฯ (ห้องโสต)</option>
+                <option value="ตึกหลวงพ่อคูณ">ตึกหลวงพ่อคูณ</option>
+                <option value="ตึกอุตฯ">ตึกอุตฯ</option>
+                <option value="สนามกีฬาอเนกประสงค์ (โดม)">สนามกีฬาอเนกประสงค์ (โดม)</option>
+                <option value="__other__">อื่น ๆ (ระบุชื่อสถานที่เอง)</option>
+              </select>
+            </div>
+
+            <div id="fVenueOtherWrap" class="form-field hidden">
+              <label for="fVenueOther">ระบุชื่อสถานที่ <span class="req-star">*</span></label>
+              <input id="fVenueOther" class="input" type="text" placeholder="ระบุชื่อห้องหรือบริเวณ" />
+            </div>
+          </div>
+
+          <div class="form-grid-3" style="margin-top: 12px;">
+            <div class="form-field">
+              <label for="fDate">วันที่ใช้งาน <span class="req-star">*</span></label>
+              <input id="fDate" class="input" type="date" required />
+            </div>
+            <div class="form-field">
+              <label for="fStartTime">เวลาเริ่มต้น <span class="req-star">*</span></label>
+              <input id="fStartTime" class="input" type="time" value="08:30" required />
+            </div>
+            <div class="form-field">
+              <label for="fEndTime">เวลาสิ้นสุด <span class="req-star">*</span></label>
+              <input id="fEndTime" class="input" type="time" value="12:00" required />
+            </div>
+          </div>
+
+          <!-- แจ้งเตือนเช็กเวลาซ้อนทับอัตโนมัติ -->
+          <div id="conflictCheckBox" class="conflict-box"></div>
+        </div>
+
+        <!-- ส่วนที่ 3: รายละเอียดกิจกรรมและอุปกรณ์ -->
+        <div class="form-section" style="margin-bottom: 14px;">
+          <h2 class="form-section-title">3. รายละเอียดกิจกรรมและอุปกรณ์เสริม</h2>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fActivity">ชื่อกิจกรรม / โครงการ / หัวข้อประชุม <span class="req-star">*</span></label>
+              <input id="fActivity" class="input" type="text" required placeholder="เช่น อบรมเชิงปฏิบัติการโครงงานวิทยาศาสตร์" />
+            </div>
+
+            <div class="form-field">
+              <label for="fAttendees">จำนวนผู้เข้าร่วมโดยประมาณ (คน)</label>
+              <input id="fAttendees" class="input" type="number" min="1" max="5000" placeholder="เช่น 60" />
+            </div>
+
+            <div class="form-field full">
+              <label for="fDetail">รายละเอียดการใช้งาน / รูปแบบการจัดห้อง</label>
+              <textarea id="fDetail" class="textarea" placeholder="เช่น จัดโต๊ะประชุมรูปตัวยู 25 ที่นั่ง หรือจัดเก้าอี้แถวหน้ากระดาน"></textarea>
+            </div>
+
+            <div class="form-field full">
+              <label>อุปกรณ์ที่ขอใช้เพิ่มเติม</label>
+              <div class="equip-grid">
+                <label class="equip-chip"><input type="checkbox" class="f-equip-check" value="ไมโครโฟนไร้สาย" /> ไมโครโฟนไร้สาย</label>
+                <label class="equip-chip"><input type="checkbox" class="f-equip-check" value="เครื่องเสียง" /> เครื่องเสียง</label>
+                <label class="equip-chip"><input type="checkbox" class="f-equip-check" value="โปรเจกเตอร์/จอภาพ" /> โปรเจกเตอร์/จอภาพ</label>
+                <label class="equip-chip"><input type="checkbox" class="f-equip-check" value="คอมพิวเตอร์โน้ตบุ๊ก" /> คอมพิวเตอร์โน้ตบุ๊ก</label>
+                <label class="equip-chip"><input type="checkbox" class="f-equip-check" value="โต๊ะลงทะเบียน" /> โต๊ะลงทะเบียน</label>
+                <label class="equip-chip"><input type="checkbox" class="f-equip-check" value="เก้าอี้เสริม" /> เก้าอี้เสริม</label>
+              </div>
+              <input id="fEquipExtra" class="input" type="text" placeholder="ระบุจำนวนหรืออุปกรณ์อื่น ๆ เพิ่มเติม เช่น ไมค์ 4 ตัว, สาย HDMI" />
+            </div>
+
+            <div class="form-field full">
+              <label for="fAttachment">ลิงก์เอกสารแนบ (ถ้ามี)</label>
+              <input id="fAttachment" class="input" type="url" placeholder="https://drive.google.com/... (ลิงก์บันทึกข้อความหรือกำหนดการ)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-submit-bar">
+          <button id="resetFormBtn" class="btn btn-outline" type="button">ล้างข้อมูลในฟอร์ม</button>
+          <button id="submitBookingBtn" class="btn btn-primary" type="submit">ส่งคำขอใช้สถานที่</button>
+        </div>
+      </form>
     </section>
 
-    <!-- แถบค้นหา กรอง และสลับมุมมอง -->
-    <section class="toolbar">
-      <div class="toolbar-left">
-        <input
-          id="searchInput"
-          class="input"
-          type="search"
-          placeholder="ค้นหาเลขที่คำขอ, ผู้ขอใช้, สถานที่, กิจกรรม, เบอร์โทร..."
-          aria-label="ค้นหาข้อมูล"
-        />
-        <select id="statusFilter" class="select" aria-label="กรองตามสถานะ">
-          <option value="">ทุกสถานะ</option>
-          <option value="pending">รออนุมัติ (pending)</option>
-          <option value="approved">อนุมัติแล้ว (approved)</option>
-          <option value="completed">ใช้งานเสร็จแล้ว (completed)</option>
-          <option value="rejected">ไม่อนุมัติ (rejected)</option>
-          <option value="cancelled">ยกเลิก (cancelled)</option>
-        </select>
+    <!-- ==================== แท็บ 3: เช็กสถานะคำขอ ==================== -->
+    <section id="panelTrack" class="track-wrap hidden">
+      <div class="track-search-card">
+        <h2 style="margin: 0 0 4px 0; font-size: 1.08rem;">ค้นหาและติดตามสถานะคำขอ</h2>
+        <p class="muted" style="margin: 0; font-size: 0.88rem;">กรอกเบอร์โทรศัพท์ที่ใช้จอง หรือเลขที่ใบคำขอ (เช่น CBW-69001)</p>
+        <form id="trackForm" class="track-search-row">
+          <input
+            id="trackInput"
+            class="input"
+            type="search"
+            placeholder="พิมพ์เบอร์โทร เช่น 0812345678 หรือเลขที่คำขอ..."
+            aria-label="เบอร์โทรหรือเลขที่คำขอ"
+          />
+          <button class="btn btn-primary" type="submit">ค้นหาสถานะ</button>
+        </form>
+        <div id="recentTrackWrap" class="recent-chip-wrap hidden">
+          <span>คำขอล่าสุดจากเครื่องนี้:</span>
+          <button id="recentTrackBtn" class="chip-btn" type="button"></button>
+        </div>
       </div>
-      <div class="toolbar-right">
-        <button id="viewTableBtn" class="btn btn-outline active" type="button">มุมมองตาราง</button>
-        <button id="viewCardBtn" class="btn btn-outline" type="button">มุมมองการ์ด (พอดีจอ)</button>
-      </div>
+
+      <div id="trackResults"></div>
     </section>
-
-    <!-- สถานะกำลังโหลด -->
-    <div id="loadingBox" class="table-card state-box">
-      <div class="spinner"></div>
-      <div>กำลังดึงข้อมูลจาก Supabase...</div>
-    </div>
-
-    <!-- มุมมองตาราง (เลื่อนแนวนอนภายในกล่อง ไม่ล้นจอ iPad) -->
-    <section id="tableSection" class="table-card hidden">
-      <div class="table-meta-bar">
-        <span id="rowCountText">แสดง 0 รายการ</span>
-        <span>เลื่อนซ้าย-ขวาภายในตารางเพื่อดูครบทุกคอลัมน์ หรือกดสลับเป็น "มุมมองการ์ด"</span>
-      </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th class="sticky-col col-narrow">เลขที่คำขอ<br><small class="muted">request_code</small></th>
-              <th class="col-narrow">สถานะ<br><small class="muted">status</small></th>
-              <th class="col-narrow">วันที่ใช้<br><small class="muted">usage_date</small></th>
-              <th class="col-narrow">เวลาเริ่ม<br><small class="muted">start_time</small></th>
-              <th class="col-narrow">เวลาสิ้นสุด<br><small class="muted">end_time</small></th>
-              <th class="col-med">สถานที่<br><small class="muted">venue_name</small></th>
-              <th class="col-wide">ชื่อกิจกรรม<br><small class="muted">activity_name</small></th>
-              <th class="col-wide">รายละเอียดการใช้งาน<br><small class="muted">usage_detail</small></th>
-              <th class="col-narrow text-center">จำนวน (คน)<br><small class="muted">attendee_count</small></th>
-              <th class="col-wide">อุปกรณ์ที่ขอใช้<br><small class="muted">equipment_list</small></th>
-              <th class="col-med">ผู้ขอใช้<br><small class="muted">requester_name</small></th>
-              <th class="col-med">กลุ่มสาระ/ฝ่ายงาน<br><small class="muted">department</small></th>
-              <th class="col-narrow">เบอร์โทร<br><small class="muted">phone</small></th>
-              <th class="col-narrow">ไฟล์แนบ<br><small class="muted">attachment_url</small></th>
-              <th class="col-med">ผู้อนุมัติ<br><small class="muted">approver_name</small></th>
-              <th class="col-wide">หมายเหตุ/ตรวจรับ<br><small class="muted">return_note</small></th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- มุมมองการ์ด (พอดีหน้าจอ iPad ไม่ต้องเลื่อนซ้ายขวา) -->
-    <section id="cardsSection" class="cards-grid"></section>
   </div>
+
+  <!-- พื้นที่สำหรับพิมพ์ใบขอใช้สถานที่ (ซ่อนบนหน้าจอ แสดงเฉพาะตอนสั่ง Print) -->
+  <div id="printSheet"></div>
+
+  <!-- Toast แจ้งเตือน -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -682,8 +1320,12 @@
         'return_note'
       ];
 
+      const LAST_TRACK_KEY = 'cbw_last_request_code';
+
       let allRows = [];
+      let currentMainTab = 'schedule';
       let currentView = 'table';
+      let lastCreatedCode = '';
 
       const els = {
         refreshBtn: document.getElementById('refreshBtn'),
@@ -694,12 +1336,20 @@
         errorHint: document.getElementById('errorHint'),
         closeErrorBtn: document.getElementById('closeErrorBtn'),
         noticePanel: document.getElementById('noticePanel'),
+        toast: document.getElementById('toast'),
+        printSheet: document.getElementById('printSheet'),
+        // Main Panels
+        panelSchedule: document.getElementById('panelSchedule'),
+        panelBook: document.getElementById('panelBook'),
+        panelTrack: document.getElementById('panelTrack'),
+        // Tab 1: Schedule
         loadingBox: document.getElementById('loadingBox'),
         tableSection: document.getElementById('tableSection'),
         tableBody: document.getElementById('tableBody'),
         cardsSection: document.getElementById('cardsSection'),
         rowCountText: document.getElementById('rowCountText'),
         searchInput: document.getElementById('searchInput'),
+        venueFilter: document.getElementById('venueFilter'),
         statusFilter: document.getElementById('statusFilter'),
         viewTableBtn: document.getElementById('viewTableBtn'),
         viewCardBtn: document.getElementById('viewCardBtn'),
@@ -707,9 +1357,41 @@
         statPending: document.getElementById('statPending'),
         statApproved: document.getElementById('statApproved'),
         statCompleted: document.getElementById('statCompleted'),
-        statRejected: document.getElementById('statRejected')
+        statRejected: document.getElementById('statRejected'),
+        // Tab 2: Booking Form
+        bookingForm: document.getElementById('bookingForm'),
+        bookingSuccessBanner: document.getElementById('bookingSuccessBanner'),
+        createdRequestCode: document.getElementById('createdRequestCode'),
+        copyCodeBtn: document.getElementById('copyCodeBtn'),
+        goTrackCreatedBtn: document.getElementById('goTrackCreatedBtn'),
+        fRequesterName: document.getElementById('fRequesterName'),
+        fPhone: document.getElementById('fPhone'),
+        fDepartment: document.getElementById('fDepartment'),
+        fDepartmentOtherWrap: document.getElementById('fDepartmentOtherWrap'),
+        fDepartmentOther: document.getElementById('fDepartmentOther'),
+        fVenue: document.getElementById('fVenue'),
+        fVenueOtherWrap: document.getElementById('fVenueOtherWrap'),
+        fVenueOther: document.getElementById('fVenueOther'),
+        fDate: document.getElementById('fDate'),
+        fStartTime: document.getElementById('fStartTime'),
+        fEndTime: document.getElementById('fEndTime'),
+        conflictCheckBox: document.getElementById('conflictCheckBox'),
+        fActivity: document.getElementById('fActivity'),
+        fAttendees: document.getElementById('fAttendees'),
+        fDetail: document.getElementById('fDetail'),
+        fEquipExtra: document.getElementById('fEquipExtra'),
+        fAttachment: document.getElementById('fAttachment'),
+        resetFormBtn: document.getElementById('resetFormBtn'),
+        submitBookingBtn: document.getElementById('submitBookingBtn'),
+        // Tab 3: Track
+        trackForm: document.getElementById('trackForm'),
+        trackInput: document.getElementById('trackInput'),
+        recentTrackWrap: document.getElementById('recentTrackWrap'),
+        recentTrackBtn: document.getElementById('recentTrackBtn'),
+        trackResults: document.getElementById('trackResults')
       };
 
+      // --- Helpers ---
       function escapeHtml(value) {
         if (value === null || value === undefined) return '';
         return String(value)
@@ -727,35 +1409,50 @@
         return escapeHtml(value);
       }
 
+      function normalizePhone(raw) {
+        return String(raw || '').replace(/[^0-9]/g, '');
+      }
+
       function formatTime(value) {
         if (!value) return '-';
         const str = String(value);
         return str.length >= 5 ? str.slice(0, 5) : str;
       }
 
-      function renderStatusBadge(status) {
-        const key = String(status || '').toLowerCase().trim();
-        const map = {
-          pending: { label: 'รออนุมัติ', cls: 'badge-pending' },
-          approved: { label: 'อนุมัติแล้ว', cls: 'badge-approved' },
-          rejected: { label: 'ไม่อนุมัติ', cls: 'badge-rejected' },
-          completed: { label: 'ใช้งานเสร็จแล้ว', cls: 'badge-completed' },
-          cancelled: { label: 'ยกเลิก', cls: 'badge-cancelled' }
-        };
-        const item = map[key] || { label: status || '-', cls: 'badge-default' };
-        return '<span class="badge ' + item.cls + '">' + escapeHtml(item.label) + '</span>';
+      function parseTimeToMin(t) {
+        if (!t) return null;
+        const parts = String(t).split(':');
+        if (parts.length < 2) return null;
+        const h = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10);
+        if (isNaN(h) || isNaN(m)) return null;
+        return h * 60 + m;
       }
 
-      function renderAttachment(url) {
-        if (!url || typeof url !== 'string') {
-          return '<span class="muted">-</span>';
-        }
-        const trimmed = url.trim();
-        if (/^https?:\/\//i.test(trimmed)) {
-          const safeUrl = escapeHtml(trimmed);
-          return '<a class="link-btn" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">เปิดไฟล์</a>';
-        }
-        return escapeHtml(trimmed);
+      function getTodayIso() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function generateRequestCode() {
+        const d = new Date();
+        const thaiYear2 = String(d.getFullYear() + 543).slice(-2);
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const rand = String(Math.floor(100 + Math.random() * 900));
+        return 'CBW-' + thaiYear2 + mm + dd + '-' + rand;
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          els.toast.classList.remove('show');
+        }, 3000);
       }
 
       function showError(title, meta, detail, hint) {
@@ -764,6 +1461,7 @@
         els.errorDetail.textContent = detail || '';
         els.errorHint.textContent = hint || '';
         els.errorPanel.classList.add('show');
+        els.errorPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
       function hideError() {
@@ -779,12 +1477,63 @@
         els.noticePanel.classList.remove('show');
       }
 
-      function updateStats(rows) {
-        let pending = 0;
-        let approved = 0;
-        let completed = 0;
-        let rejected = 0;
+      function renderStatusBadge(status) {
+        const key = String(status || '').toLowerCase().trim();
+        const map = {
+          pending: { label: 'รออนุมัติ', cls: 'badge-pending' },
+          approved: { label: 'อนุมัติแล้ว', cls: 'badge-approved' },
+          rejected: { label: 'ไม่อนุมัติ', cls: 'badge-rejected' },
+          completed: { label: 'ใช้งานเสร็จแล้ว', cls: 'badge-completed' },
+          cancelled: { label: 'ยกเลิก', cls: 'badge-cancelled' }
+        };
+        const item = map[key] || { label: status || '-', cls: 'badge-default' };
+        return '<span class="badge ' + item.cls + '">' + escapeHtml(item.label) + '</span>';
+      }
 
+      function getStatusThaiText(status) {
+        const key = String(status || '').toLowerCase().trim();
+        const map = {
+          pending: 'รออนุมัติ',
+          approved: 'อนุมัติแล้ว',
+          rejected: 'ไม่อนุมัติ',
+          completed: 'ใช้งานเสร็จแล้ว',
+          cancelled: 'ยกเลิก'
+        };
+        return map[key] || status || '-';
+      }
+
+      function renderAttachment(url) {
+        if (!url || typeof url !== 'string' || !url.trim()) {
+          return '<span class="muted">-</span>';
+        }
+        const trimmed = url.trim();
+        if (/^https?:\/\//i.test(trimmed)) {
+          return '<a class="link-btn" href="' + escapeHtml(trimmed) + '" target="_blank" rel="noopener noreferrer">เปิดไฟล์</a>';
+        }
+        return escapeHtml(trimmed);
+      }
+
+      // --- Main Tabs ---
+      function switchMainTab(tabName) {
+        currentMainTab = tabName;
+        els.panelSchedule.classList.toggle('hidden', tabName !== 'schedule');
+        els.panelBook.classList.toggle('hidden', tabName !== 'book');
+        els.panelTrack.classList.toggle('hidden', tabName !== 'track');
+
+        document.querySelectorAll('[data-main-tab]').forEach(function (btn) {
+          const active = btn.getAttribute('data-main-tab') === tabName;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (tabName === 'book') {
+          checkFormConflict();
+        }
+      }
+
+      // --- Tab 1: Schedule Rendering ---
+      function updateStats(rows) {
+        let pending = 0, approved = 0, completed = 0, rejected = 0;
         for (let i = 0; i < rows.length; i++) {
           const st = String(rows[i].status || '').toLowerCase().trim();
           if (st === 'pending') pending++;
@@ -792,7 +1541,6 @@
           else if (st === 'completed') completed++;
           else if (st === 'rejected') rejected++;
         }
-
         els.statTotal.textContent = rows.length;
         els.statPending.textContent = pending;
         els.statApproved.textContent = approved;
@@ -800,16 +1548,36 @@
         els.statRejected.textContent = rejected;
       }
 
+      function populateVenueFilter(rows) {
+        const prev = els.venueFilter.value;
+        const set = new Set();
+        rows.forEach(function (r) {
+          if (r.venue_name && String(r.venue_name).trim()) {
+            set.add(String(r.venue_name).trim());
+          }
+        });
+        const sorted = Array.from(set).sort(function (a, b) {
+          return a.localeCompare(b, 'th');
+        });
+        els.venueFilter.innerHTML =
+          '<option value="">ทุกสถานที่ (' + sorted.length + ')</option>' +
+          sorted.map(function (v) {
+            return '<option value="' + escapeHtml(v) + '">' + escapeHtml(v) + '</option>';
+          }).join('');
+        if (prev && set.has(prev)) {
+          els.venueFilter.value = prev;
+        }
+      }
+
       function getFilteredRows() {
         const keyword = els.searchInput.value.trim().toLowerCase();
+        const venueVal = els.venueFilter.value.trim();
         const statusVal = els.statusFilter.value.trim().toLowerCase();
 
         return allRows.filter(function (row) {
-          if (statusVal && String(row.status || '').toLowerCase().trim() !== statusVal) {
-            return false;
-          }
+          if (venueVal && String(row.venue_name || '').trim() !== venueVal) return false;
+          if (statusVal && String(row.status || '').toLowerCase().trim() !== statusVal) return false;
           if (!keyword) return true;
-
           return COLUMNS.some(function (col) {
             const val = row[col];
             return val !== null && val !== undefined && String(val).toLowerCase().indexOf(keyword) !== -1;
@@ -817,17 +1585,28 @@
         });
       }
 
-      function renderData() {
+      function applyViewMode() {
+        if (currentView === 'table') {
+          els.tableSection.classList.remove('hidden');
+          els.cardsSection.classList.remove('show');
+          els.viewTableBtn.classList.add('active');
+          els.viewCardBtn.classList.remove('active');
+        } else {
+          els.tableSection.classList.add('hidden');
+          els.cardsSection.classList.add('show');
+          els.viewTableBtn.classList.remove('active');
+          els.viewCardBtn.classList.add('active');
+        }
+      }
+
+      function renderSchedule() {
         const rows = getFilteredRows();
         els.rowCountText.textContent = 'แสดง ' + rows.length + ' จากทั้งหมด ' + allRows.length + ' รายการ';
 
         if (rows.length === 0) {
-          els.tableBody.innerHTML =
-            '<tr><td colspan="16" class="state-box">ไม่พบรายการที่ตรงกับเงื่อนไข</td></tr>';
-          els.cardsSection.innerHTML =
-            '<div class="table-card state-box" style="grid-column: 1 / -1;">ไม่พบรายการที่ตรงกับเงื่อนไข</div>';
+          els.tableBody.innerHTML = '<tr><td colspan="16" class="state-box">ไม่พบรายการที่ตรงกับเงื่อนไข</td></tr>';
+          els.cardsSection.innerHTML = '<div class="table-card state-box" style="grid-column: 1 / -1;">ไม่พบรายการที่ตรงกับเงื่อนไข</div>';
         } else {
-          // Table rows
           els.tableBody.innerHTML = rows.map(function (r) {
             return (
               '<tr>' +
@@ -851,7 +1630,6 @@
             );
           }).join('');
 
-          // Cards view
           els.cardsSection.innerHTML = rows.map(function (r) {
             const timeRange = formatTime(r.start_time) + ' - ' + formatTime(r.end_time);
             return (
@@ -864,8 +1642,8 @@
                   '<div>' + renderStatusBadge(r.status) + '</div>' +
                 '</div>' +
                 '<div class="kv-list">' +
-                  '<div class="kv-key">สถานที่</div><div class="kv-val">' + displayText(r.venue_name) + '</div>' +
-                  '<div class="kv-key">วันและเวลา</div><div class="kv-val">' + displayText(r.usage_date) + ' (' + escapeHtml(timeRange) + ')</div>' +
+                  '<div class="kv-key">สถานที่</div><div class="kv-val"><strong>' + displayText(r.venue_name) + '</strong></div>' +
+                  '<div class="kv-key">วันและเวลา</div><div class="kv-val">' + displayText(r.usage_date) + ' (' + escapeHtml(timeRange) + ' น.)</div>' +
                   '<div class="kv-key">ผู้ขอใช้</div><div class="kv-val">' + displayText(r.requester_name) + '</div>' +
                   '<div class="kv-key">กลุ่มสาระ/ฝ่าย</div><div class="kv-val">' + displayText(r.department) + '</div>' +
                   '<div class="kv-key">เบอร์โทร</div><div class="kv-val">' + displayText(r.phone) + '</div>' +
@@ -880,35 +1658,471 @@
             );
           }).join('');
         }
-
         applyViewMode();
       }
 
-      function applyViewMode() {
-        if (currentView === 'table') {
-          els.tableSection.classList.remove('hidden');
-          els.cardsSection.classList.remove('show');
-          els.viewTableBtn.classList.add('active');
-          els.viewCardBtn.classList.remove('active');
-        } else {
-          els.tableSection.classList.add('hidden');
-          els.cardsSection.classList.add('show');
-          els.viewTableBtn.classList.remove('active');
-          els.viewCardBtn.classList.add('active');
+      // --- Tab 2: Booking Form & Live Conflict Check ---
+      function getSelectedVenueValue() {
+        if (els.fVenue.value === '__other__') {
+          return els.fVenueOther.value.trim();
+        }
+        return els.fVenue.value.trim();
+      }
+
+      function getSelectedDepartmentValue() {
+        if (els.fDepartment.value === '__other__') {
+          return els.fDepartmentOther.value.trim();
+        }
+        return els.fDepartment.value.trim();
+      }
+
+      function findOverlappingBookings(venueName, usageDate, startTime, endTime) {
+        const sMin = parseTimeToMin(startTime);
+        const eMin = parseTimeToMin(endTime);
+        if (!venueName || !usageDate || sMin === null || eMin === null || sMin >= eMin) {
+          return [];
+        }
+        return allRows.filter(function (r) {
+          const st = String(r.status || '').toLowerCase().trim();
+          if (st !== 'approved' && st !== 'pending') return false;
+          if (String(r.venue_name || '').trim() !== venueName) return false;
+          if (String(r.usage_date || '').trim() !== usageDate) return false;
+          const rs = parseTimeToMin(r.start_time);
+          const re = parseTimeToMin(r.end_time);
+          if (rs === null || re === null) return false;
+          return sMin < re && rs < eMin;
+        });
+      }
+
+      function checkFormConflict() {
+        const venue = getSelectedVenueValue();
+        const date = els.fDate.value.trim();
+        const start = els.fStartTime.value.trim();
+        const end = els.fEndTime.value.trim();
+        const box = els.conflictCheckBox;
+
+        if (!venue || !date || !start || !end) {
+          box.className = 'conflict-box';
+          box.innerHTML = '';
+          return { hasApprovedConflict: false };
+        }
+
+        const sMin = parseTimeToMin(start);
+        const eMin = parseTimeToMin(end);
+        if (sMin !== null && eMin !== null && sMin >= eMin) {
+          box.className = 'conflict-box danger';
+          box.innerHTML = '<strong>เวลาไม่ถูกต้อง:</strong> เวลาสิ้นสุดต้องมากกว่าเวลาเริ่มต้น';
+          return { hasApprovedConflict: true };
+        }
+
+        const overlaps = findOverlappingBookings(venue, date, start, end);
+        if (overlaps.length === 0) {
+          box.className = 'conflict-box ok';
+          box.innerHTML = '<strong>ช่วงเวลานี้ว่าง:</strong> ยังไม่มีรายการจองซ้อนทับสำหรับ ' + escapeHtml(venue) + ' วันที่ ' + escapeHtml(date);
+          return { hasApprovedConflict: false };
+        }
+
+        const approvedConflicts = overlaps.filter(function (r) {
+          return String(r.status || '').toLowerCase().trim() === 'approved';
+        });
+
+        const listHtml = overlaps.map(function (r) {
+          return '• ' + escapeHtml(r.request_code || '-') + ' (' +
+            escapeHtml(formatTime(r.start_time) + '-' + formatTime(r.end_time)) + ' น.) — ' +
+            escapeHtml(r.activity_name || '') + ' [' + escapeHtml(getStatusThaiText(r.status)) + ']';
+        }).join('<br>');
+
+        if (approvedConflicts.length > 0) {
+          box.className = 'conflict-box danger';
+          box.innerHTML = '<strong>ไม่สามารถจองได้ — ช่วงเวลาชนกับรายการที่อนุมัติแล้ว:</strong><br>' + listHtml;
+          return { hasApprovedConflict: true };
+        }
+
+        box.className = 'conflict-box warn';
+        box.innerHTML = '<strong>แจ้งเตือน: มีคำขออื่นที่รออนุมัติในช่วงเวลาเดียวกัน (ยังสามารถส่งคำขอให้แอดมินพิจารณาได้):</strong><br>' + listHtml;
+        return { hasApprovedConflict: false };
+      }
+
+      async function handleBookingSubmit(e) {
+        e.preventDefault();
+        hideError();
+        els.bookingSuccessBanner.classList.remove('show');
+
+        const requesterName = els.fRequesterName.value.trim();
+        const phone = normalizePhone(els.fPhone.value);
+        const department = getSelectedDepartmentValue();
+        const venueName = getSelectedVenueValue();
+        const usageDate = els.fDate.value.trim();
+        const startTime = els.fStartTime.value.trim();
+        const endTime = els.fEndTime.value.trim();
+        const activityName = els.fActivity.value.trim();
+        const attendeeRaw = els.fAttendees.value.trim();
+        const usageDetail = els.fDetail.value.trim();
+        const attachmentUrl = els.fAttachment.value.trim();
+
+        // Collect equipment list
+        const checkedEquip = Array.from(document.querySelectorAll('.f-equip-check:checked')).map(function (cb) {
+          return cb.value;
+        });
+        const extraEquip = els.fEquipExtra.value.trim();
+        if (extraEquip) checkedEquip.push(extraEquip);
+        const equipmentList = checkedEquip.join(', ');
+
+        // Validation
+        if (!requesterName) {
+          alert('กรุณากรอกชื่อ-นามสกุลผู้ขอใช้');
+          els.fRequesterName.focus();
+          return;
+        }
+        if (phone.length < 9 || phone.length > 15) {
+          alert('กรุณากรอกเบอร์โทรศัพท์ที่ถูกต้อง (9-15 หลัก)');
+          els.fPhone.focus();
+          return;
+        }
+        if (!department) {
+          alert('กรุณาเลือกหรือระบุกลุ่มสาระฯ / ฝ่ายงาน');
+          els.fDepartment.focus();
+          return;
+        }
+        if (!venueName) {
+          alert('กรุณาเลือกหรือระบุสถานที่ที่ขอใช้');
+          els.fVenue.focus();
+          return;
+        }
+        if (!usageDate || !startTime || !endTime) {
+          alert('กรุณาระบุวันที่ เวลาเริ่มต้น และเวลาสิ้นสุด');
+          return;
+        }
+        if (parseTimeToMin(startTime) >= parseTimeToMin(endTime)) {
+          alert('เวลาสิ้นสุดต้องมากกว่าเวลาเริ่มต้น');
+          els.fEndTime.focus();
+          return;
+        }
+        if (!activityName) {
+          alert('กรุณากรอกชื่อกิจกรรมหรือหัวข้อการประชุม');
+          els.fActivity.focus();
+          return;
+        }
+
+        const conflictResult = checkFormConflict();
+        if (conflictResult.hasApprovedConflict) {
+          alert('ไม่สามารถส่งคำขอได้ เนื่องจากวันและเวลาชนกับรายการที่ได้รับอนุมัติแล้ว กรุณาเลือกเวลาหรือสถานที่อื่น');
+          return;
+        }
+
+        const requestCode = generateRequestCode();
+        const payload = {
+          phone: phone,
+          request_code: requestCode,
+          requester_name: requesterName,
+          department: department,
+          venue_name: venueName,
+          equipment_list: equipmentList || null,
+          activity_name: activityName,
+          usage_detail: usageDetail || null,
+          attendee_count: attendeeRaw ? parseInt(attendeeRaw, 10) : null,
+          usage_date: usageDate,
+          start_time: startTime.length === 5 ? startTime + ':00' : startTime,
+          end_time: endTime.length === 5 ? endTime + ':00' : endTime,
+          attachment_url: attachmentUrl || null,
+          status: 'pending',
+          approver_name: null,
+          return_note: null
+        };
+
+        const endpoint = SUPABASE_REST_URL + TABLE_NAME;
+        const ts = new Date().toLocaleString('th-TH');
+        els.submitBookingBtn.disabled = true;
+        els.submitBookingBtn.textContent = 'กำลังบันทึก...';
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_API_KEY,
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'Prefer': 'return=representation'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const rawText = await res.text();
+          let parsed = null;
+          try { parsed = rawText ? JSON.parse(rawText) : null; } catch (err) {}
+
+          if (!res.ok) {
+            let hint = 'ตรวจสอบการตั้งค่า RLS Policy สำหรับ INSERT บนตาราง venue_usage_logs ใน Supabase';
+            if (parsed && (parsed.code === '23505' || String(parsed.message || '').indexOf('duplicate key') !== -1)) {
+              hint = 'เบอร์โทรศัพท์นี้มีรายการอยู่ในตารางแล้ว เนื่องจากตารางตั้งค่า phone เป็น Primary Key (1 เบอร์บันทึกได้ 1 แถว) หากต้องการให้เบอร์เดิมจองได้หลายครั้ง แนะนำเปลี่ยน Primary Key ในฐานข้อมูลเป็น id แบบอัตโนมัติแทนครับ';
+            } else if (res.status === 401 || res.status === 403) {
+              hint = 'สิทธิ์ถูกปฏิเสธ: กรุณาสร้าง RLS Policy อนุญาต INSERT สำหรับ public/anon บนตาราง venue_usage_logs';
+            }
+
+            showError(
+              'บันทึกคำขอใช้สถานที่ไม่สำเร็จ (HTTP ' + res.status + ')',
+              'เวลา: ' + ts + ' | POST ' + endpoint,
+              parsed ? JSON.stringify(parsed, null, 2) : (rawText || 'ไม่มีข้อความจากเซิร์ฟเวอร์'),
+              hint
+            );
+            return;
+          }
+
+          lastCreatedCode = requestCode;
+          localStorage.setItem(LAST_TRACK_KEY, requestCode);
+          updateRecentTrackChip();
+
+          els.createdRequestCode.textContent = requestCode;
+          els.bookingSuccessBanner.classList.add('show');
+          els.bookingSuccessBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          showToast('ส่งคำขอสำเร็จ เลขที่ ' + requestCode);
+
+          resetBookingForm();
+          await loadVenueUsageLogs();
+        } catch (err) {
+          showError(
+            'เกิดข้อผิดพลาดในการเชื่อมต่อระหว่างบันทึกคำขอ',
+            'เวลา: ' + ts + ' | POST ' + endpoint,
+            err && err.stack ? err.stack : String(err),
+            'ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองส่งใหม่อีกครั้ง'
+          );
+        } finally {
+          els.submitBookingBtn.disabled = false;
+          els.submitBookingBtn.textContent = 'ส่งคำขอใช้สถานที่';
         }
       }
 
+      function resetBookingForm() {
+        els.bookingForm.reset();
+        els.fDate.value = getTodayIso();
+        els.fStartTime.value = '08:30';
+        els.fEndTime.value = '12:00';
+        els.fDepartmentOtherWrap.classList.add('hidden');
+        els.fVenueOtherWrap.classList.add('hidden');
+        els.conflictCheckBox.className = 'conflict-box';
+        els.conflictCheckBox.innerHTML = '';
+      }
+
+      // --- Tab 3: Track Status & Print ---
+      function updateRecentTrackChip() {
+        const saved = localStorage.getItem(LAST_TRACK_KEY);
+        if (saved) {
+          els.recentTrackBtn.textContent = saved;
+          els.recentTrackWrap.classList.remove('hidden');
+        } else {
+          els.recentTrackWrap.classList.add('hidden');
+        }
+      }
+
+      function buildStepperHtml(status) {
+        const st = String(status || '').toLowerCase().trim();
+        let s1 = 'done', s2 = '', s3 = '';
+        let label2 = '2. พิจารณาอนุมัติ';
+        let label3 = '3. ตรวจรับคืน/เสร็จสิ้น';
+
+        if (st === 'pending') {
+          s2 = 'active';
+          label2 = '2. กำลังรออนุมัติ';
+        } else if (st === 'approved') {
+          s2 = 'done';
+          label2 = '2. อนุมัติแล้ว';
+          s3 = 'active';
+          label3 = '3. รอใช้งาน/ตรวจรับคืน';
+        } else if (st === 'completed') {
+          s2 = 'done';
+          label2 = '2. อนุมัติแล้ว';
+          s3 = 'done';
+          label3 = '3. เสร็จสิ้นแล้ว';
+        } else if (st === 'rejected') {
+          s2 = 'rejected';
+          label2 = '2. ไม่อนุมัติ';
+        } else if (st === 'cancelled') {
+          s2 = 'rejected';
+          label2 = '2. ยกเลิกคำขอแล้ว';
+        }
+
+        return (
+          '<div class="stepper">' +
+            '<div class="step-item ' + s1 + '">1. ส่งคำขอแล้ว</div>' +
+            '<div class="step-item ' + s2 + '">' + label2 + '</div>' +
+            '<div class="step-item ' + s3 + '">' + label3 + '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderTrackResults(queryRaw) {
+        const raw = String(queryRaw || '').trim();
+        if (!raw) {
+          els.trackResults.innerHTML = '<div class="table-card state-box">กรอกเบอร์โทรศัพท์หรือเลขที่คำขอเพื่อตรวจสอบสถานะ</div>';
+          return;
+        }
+
+        const qLower = raw.toLowerCase();
+        const qDigits = normalizePhone(raw);
+
+        const matches = allRows.filter(function (r) {
+          const codeMatch = String(r.request_code || '').toLowerCase().indexOf(qLower) !== -1;
+          const phoneDigits = normalizePhone(r.phone);
+          const phoneMatch = qDigits.length >= 4 && phoneDigits.indexOf(qDigits) !== -1;
+          return codeMatch || phoneMatch;
+        });
+
+        if (matches.length === 0) {
+          els.trackResults.innerHTML =
+            '<div class="table-card state-box">ไม่พบคำขอที่ตรงกับ "<strong>' + escapeHtml(raw) + '</strong>" กรุณาตรวจสอบเบอร์โทรหรือเลขที่คำขออีกครั้ง</div>';
+          return;
+        }
+
+        els.trackResults.innerHTML = matches.map(function (r, idx) {
+          const st = String(r.status || '').toLowerCase().trim();
+          const timeRange = formatTime(r.start_time) + ' - ' + formatTime(r.end_time) + ' น.';
+
+          let noteHtml = '';
+          if (r.return_note && String(r.return_note).trim()) {
+            noteHtml =
+              '<div class="note-box ' + (st === 'rejected' ? 'reject' : '') + '">' +
+                '<strong>' + (st === 'rejected' ? 'เหตุผลที่ไม่อนุมัติ: ' : 'หมายเหตุ / บันทึกตรวจรับ: ') + '</strong>' +
+                escapeHtml(r.return_note) +
+              '</div>';
+          }
+
+          return (
+            '<article class="record-card" style="margin-bottom: 14px;">' +
+              '<div class="record-card-head">' +
+                '<div>' +
+                  '<div class="record-code">' + displayText(r.request_code) + '</div>' +
+                  '<div class="record-title">' + displayText(r.activity_name) + '</div>' +
+                '</div>' +
+                '<div>' + renderStatusBadge(r.status) + '</div>' +
+              '</div>' +
+              buildStepperHtml(r.status) +
+              '<div class="kv-list">' +
+                '<div class="kv-key">สถานที่</div><div class="kv-val"><strong>' + displayText(r.venue_name) + '</strong></div>' +
+                '<div class="kv-key">วันและเวลา</div><div class="kv-val">' + displayText(r.usage_date) + ' เวลา ' + escapeHtml(timeRange) + '</div>' +
+                '<div class="kv-key">ผู้ขอใช้</div><div class="kv-val">' + displayText(r.requester_name) + ' (' + displayText(r.phone) + ')</div>' +
+                '<div class="kv-key">กลุ่มสาระ/ฝ่าย</div><div class="kv-val">' + displayText(r.department) + '</div>' +
+                '<div class="kv-key">จำนวนคน</div><div class="kv-val">' + (r.attendee_count ? escapeHtml(r.attendee_count) + ' คน' : '<span class="muted">-</span>') + '</div>' +
+                '<div class="kv-key">รายละเอียด</div><div class="kv-val">' + displayText(r.usage_detail) + '</div>' +
+                '<div class="kv-key">อุปกรณ์</div><div class="kv-val">' + displayText(r.equipment_list) + '</div>' +
+                '<div class="kv-key">เอกสารแนบ</div><div class="kv-val">' + renderAttachment(r.attachment_url) + '</div>' +
+                '<div class="kv-key">ผู้อนุมัติ</div><div class="kv-val">' + displayText(r.approver_name) + '</div>' +
+              '</div>' +
+              noteHtml +
+              '<div class="track-card-actions">' +
+                '<button class="btn btn-outline btn-sm" type="button" data-print-code="' + escapeHtml(r.request_code || '') + '" data-print-phone="' + escapeHtml(r.phone || '') + '">พิมพ์ใบขอใช้สถานที่</button>' +
+                (st === 'pending'
+                  ? '<button class="btn btn-danger-outline btn-sm" type="button" data-cancel-code="' + escapeHtml(r.request_code || '') + '" data-cancel-phone="' + escapeHtml(r.phone || '') + '">ยกเลิกคำขอ</button>'
+                  : '') +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function printBookingSlip(row) {
+        const timeRange = formatTime(row.start_time) + ' - ' + formatTime(row.end_time) + ' น.';
+        els.printSheet.innerHTML =
+          '<div class="print-title">' +
+            '<h2>แบบขออนุญาตใช้สถานที่ภายในโรงเรียนชัยบาดาลวิทยา</h2>' +
+            '<div>เลขที่คำขอ: <strong>' + escapeHtml(row.request_code || '-') + '</strong> | สถานะ: <strong>' + escapeHtml(getStatusThaiText(row.status)) + '</strong></div>' +
+          '</div>' +
+          '<table class="print-table">' +
+            '<tr><th>ชื่อ-นามสกุลผู้ขอใช้</th><td>' + escapeHtml(row.requester_name || '-') + '</td></tr>' +
+            '<tr><th>กลุ่มสาระการเรียนรู้ / ฝ่ายงาน</th><td>' + escapeHtml(row.department || '-') + '</td></tr>' +
+            '<tr><th>เบอร์โทรศัพท์ติดต่อ</th><td>' + escapeHtml(row.phone || '-') + '</td></tr>' +
+            '<tr><th>สถานที่ที่ขอใช้</th><td>' + escapeHtml(row.venue_name || '-') + '</td></tr>' +
+            '<tr><th>วันที่และเวลาใช้งาน</th><td>' + escapeHtml(row.usage_date || '-') + ' เวลา ' + escapeHtml(timeRange) + '</td></tr>' +
+            '<tr><th>ชื่อกิจกรรม / โครงการ</th><td>' + escapeHtml(row.activity_name || '-') + '</td></tr>' +
+            '<tr><th>จำนวนผู้เข้าร่วม</th><td>' + escapeHtml(row.attendee_count || '-') + ' คน</td></tr>' +
+            '<tr><th>รายละเอียดการจัดห้อง</th><td>' + escapeHtml(row.usage_detail || '-') + '</td></tr>' +
+            '<tr><th>อุปกรณ์ที่ขอใช้เพิ่มเติม</th><td>' + escapeHtml(row.equipment_list || '-') + '</td></tr>' +
+            '<tr><th>ผู้อนุมัติ</th><td>' + escapeHtml(row.approver_name || '-') + '</td></tr>' +
+            '<tr><th>หมายเหตุ / ผลตรวจรับคืน</th><td>' + escapeHtml(row.return_note || '-') + '</td></tr>' +
+          '</table>' +
+          '<div class="print-signs">' +
+            '<div>ลงชื่อ......................................................<br>(' + escapeHtml(row.requester_name || '............................................') + ')<br>ผู้ขอใช้สถานที่</div>' +
+            '<div>ลงชื่อ......................................................<br>(' + escapeHtml(row.approver_name || '............................................') + ')<br>ผู้อนุมัติ / หัวหน้างานอาคารสถานที่</div>' +
+          '</div>';
+        window.print();
+      }
+
+      async function cancelPendingBooking(row) {
+        if (!confirm('ยืนยันการยกเลิกคำขอเลขที่ ' + (row.request_code || '-') + ' ใช่หรือไม่?')) {
+          return;
+        }
+        hideError();
+
+        const filters = [];
+        if (row.phone) filters.push('phone=eq.' + encodeURIComponent(row.phone));
+        if (row.request_code) filters.push('request_code=eq.' + encodeURIComponent(row.request_code));
+
+        const endpoint = SUPABASE_REST_URL + TABLE_NAME + '?' + filters.join('&');
+        const ts = new Date().toLocaleString('th-TH');
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'PATCH',
+            headers: {
+              'apikey': SUPABASE_API_KEY,
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'Prefer': 'return=representation'
+            },
+            body: JSON.stringify({
+              status: 'cancelled',
+              return_note: 'ผู้ขอใช้ยกเลิกคำขอด้วยตนเอง'
+            })
+          });
+
+          const rawText = await res.text();
+          let parsed = null;
+          try { parsed = rawText ? JSON.parse(rawText) : null; } catch (e) {}
+
+          if (!res.ok) {
+            showError(
+              'ไม่สามารถยกเลิกคำขอได้ (HTTP ' + res.status + ')',
+              'เวลา: ' + ts + ' | PATCH ' + endpoint,
+              parsed ? JSON.stringify(parsed, null, 2) : (rawText || 'ไม่มีข้อความจากเซิร์ฟเวอร์'),
+              'หากระบบจำกัดสิทธิ์ UPDATE ไว้เฉพาะแอดมิน กรุณาติดต่อเจ้าหน้าที่เพื่อยกเลิกคำขอ'
+            );
+            return;
+          }
+
+          if (Array.isArray(parsed) && parsed.length === 0) {
+            showError(
+              'ไม่สามารถยกเลิกคำขอได้ (0 rows updated)',
+              'เวลา: ' + ts,
+              'Response: []',
+              'ฐานข้อมูลตั้งค่า RLS ป้องกันการแก้ไขจากฝั่งผู้ใช้ทั่วไป กรุณาติดต่อเจ้าหน้าที่งานอาคารสถานที่เพื่อยกเลิกคำขอ'
+            );
+            return;
+          }
+
+          showToast('ยกเลิกคำขอ ' + (row.request_code || '') + ' เรียบร้อยแล้ว');
+          await loadVenueUsageLogs();
+          renderTrackResults(els.trackInput.value);
+        } catch (err) {
+          showError(
+            'เกิดข้อผิดพลาดระหว่างยกเลิกคำขอ',
+            'เวลา: ' + ts,
+            err && err.stack ? err.stack : String(err),
+            'ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง'
+          );
+        }
+      }
+
+      // --- Load Data from Supabase ---
       function getHintForStatus(status) {
         if (status === 401 || status === 403) {
-          return 'คำแนะนำ: ตรวจสอบคีย์สาธารณะ (apikey) และตรวจสอบสิทธิ์การอ่าน (RLS Policy สำหรับ SELECT) ของตาราง venue_usage_logs ใน Supabase';
+          return 'คำแนะนำ: ตรวจสอบคีย์สาธารณะ (apikey) และสิทธิ์ RLS Policy สำหรับ SELECT ของตาราง venue_usage_logs ใน Supabase';
         }
         if (status === 404) {
-          return 'คำแนะนำ: ไม่พบตาราง venue_usage_logs หรือ URL โปรเจกต์ไม่ถูกต้อง กรุณาตรวจสอบชื่อตารางใน Supabase Table Editor';
+          return 'คำแนะนำ: ไม่พบตาราง venue_usage_logs หรือ URL โปรเจกต์ไม่ถูกต้อง';
         }
         if (status === 400) {
-          return 'คำแนะนำ: ชื่อคอลัมน์ในฐานข้อมูลอาจไม่ตรงกับที่ระบุในหน้าเว็บ กรุณาตรวจสอบสะกดชื่อคอลัมน์ทั้งหมด';
+          return 'คำแนะนำ: ชื่อคอลัมน์ในฐานข้อมูลอาจไม่ตรงกับที่กำหนดในหน้าเว็บ';
         }
-        return 'คำแนะนำ: ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต สถานะโปรเจกต์ Supabase และการตั้งค่า RLS Policy ของตาราง';
+        return 'คำแนะนำ: ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและสถานะโปรเจกต์ Supabase';
       }
 
       async function loadVenueUsageLogs() {
@@ -933,91 +2147,148 @@
 
           const rawText = await response.text();
           let parsed = null;
-          try {
-            parsed = rawText ? JSON.parse(rawText) : null;
-          } catch (parseErr) {
-            parsed = null;
-          }
+          try { parsed = rawText ? JSON.parse(rawText) : null; } catch (e) {}
 
           if (!response.ok) {
-            const detailText = parsed
-              ? JSON.stringify(parsed, null, 2)
-              : (rawText || 'ไม่มีข้อความรายละเอียดจากเซิร์ฟเวอร์');
-
             showError(
               'ไม่สามารถดึงข้อมูลจาก Supabase ได้ (HTTP ' + response.status + ')',
               'เวลา: ' + timestamp + ' | Endpoint: ' + endpoint,
-              detailText,
+              parsed ? JSON.stringify(parsed, null, 2) : (rawText || 'ไม่มีข้อความรายละเอียดจากเซิร์ฟเวอร์'),
               getHintForStatus(response.status)
             );
             allRows = [];
             updateStats(allRows);
-            renderData();
+            renderSchedule();
             return;
           }
 
-          if (!Array.isArray(parsed)) {
-            showError(
-              'รูปแบบข้อมูลที่ได้รับไม่ถูกต้อง',
-              'เวลา: ' + timestamp + ' | คาดหวัง JSON Array',
-              rawText || '(ค่าว่าง)',
-              'คำแนะนำ: ตรวจสอบว่า URL ชี้ไปยัง REST endpoint ของตารางโดยตรง'
-            );
-            allRows = [];
-            updateStats(allRows);
-            renderData();
-            return;
-          }
-
-          // เรียงลำดับฝั่งไคลเอนต์ตามวันที่ล่าสุดและเวลาเริ่มต้น
-          allRows = parsed.sort(function (a, b) {
+          allRows = (Array.isArray(parsed) ? parsed : []).sort(function (a, b) {
             const dateA = String(a.usage_date || '');
             const dateB = String(b.usage_date || '');
             if (dateA !== dateB) return dateB.localeCompare(dateA);
             return String(a.start_time || '').localeCompare(String(b.start_time || ''));
           });
 
+          populateVenueFilter(allRows);
           updateStats(allRows);
-          renderData();
+          renderSchedule();
+          if (currentMainTab === 'book') checkFormConflict();
 
           if (allRows.length === 0) {
-            showNotice(
-              'เชื่อมต่อ Supabase สำเร็จ แต่พบ 0 รายการ — หากเพิ่มข้อมูลในตารางแล้วแต่ยังไม่แสดง ให้ตรวจสอบว่าปิด RLS หรือสร้าง Policy อนุญาต SELECT สำหรับ public/anon แล้วหรือยัง'
-            );
+            showNotice('เชื่อมต่อ Supabase สำเร็จ แต่ยังไม่มีรายการจองในตาราง venue_usage_logs (หากเพิ่มข้อมูลแล้วแต่ไม่แสดง กรุณาตรวจสอบ RLS Policy สำหรับ SELECT)');
           }
         } catch (err) {
           showError(
             'เกิดข้อผิดพลาดในการเชื่อมต่อเครือข่าย (Network / Fetch Error)',
             'เวลา: ' + timestamp + ' | Endpoint: ' + endpoint,
             (err && err.stack) ? err.stack : String(err),
-            'คำแนะนำ: ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต หรือดูว่าโปรเจกต์ Supabase อยู่ในสถานะ Active (ไม่ได้ถูก Pause)'
+            'ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต หรือดูว่าโปรเจกต์ Supabase อยู่ในสถานะ Active'
           );
           allRows = [];
           updateStats(allRows);
-          renderData();
+          renderSchedule();
         } finally {
           els.loadingBox.classList.add('hidden');
           els.refreshBtn.disabled = false;
         }
       }
 
-      // Event listeners
+      // --- Event Listeners ---
+      document.querySelectorAll('[data-main-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchMainTab(btn.getAttribute('data-main-tab'));
+        });
+      });
+
       els.refreshBtn.addEventListener('click', loadVenueUsageLogs);
       els.closeErrorBtn.addEventListener('click', hideError);
-      els.searchInput.addEventListener('input', renderData);
-      els.statusFilter.addEventListener('change', renderData);
 
+      // Tab 1 filters
+      els.searchInput.addEventListener('input', renderSchedule);
+      els.venueFilter.addEventListener('change', renderSchedule);
+      els.statusFilter.addEventListener('change', renderSchedule);
       els.viewTableBtn.addEventListener('click', function () {
         currentView = 'table';
         applyViewMode();
       });
-
       els.viewCardBtn.addEventListener('click', function () {
         currentView = 'card';
         applyViewMode();
       });
 
-      // โหลดข้อมูลทันทีเมื่อเปิดหน้าเว็บ
+      // Tab 2 form events
+      els.fDepartment.addEventListener('change', function () {
+        els.fDepartmentOtherWrap.classList.toggle('hidden', els.fDepartment.value !== '__other__');
+      });
+
+      els.fVenue.addEventListener('change', function () {
+        els.fVenueOtherWrap.classList.toggle('hidden', els.fVenue.value !== '__other__');
+        checkFormConflict();
+      });
+
+      els.fVenueOther.addEventListener('input', checkFormConflict);
+      els.fDate.addEventListener('change', checkFormConflict);
+      els.fStartTime.addEventListener('change', checkFormConflict);
+      els.fEndTime.addEventListener('change', checkFormConflict);
+
+      els.bookingForm.addEventListener('submit', handleBookingSubmit);
+      els.resetFormBtn.addEventListener('click', resetBookingForm);
+
+      els.copyCodeBtn.addEventListener('click', function () {
+        if (!lastCreatedCode) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastCreatedCode).then(function () {
+            showToast('คัดลอกเลขที่คำขอ ' + lastCreatedCode + ' แล้ว');
+          });
+        } else {
+          showToast('เลขที่คำขอของคุณคือ ' + lastCreatedCode);
+        }
+      });
+
+      els.goTrackCreatedBtn.addEventListener('click', function () {
+        switchMainTab('track');
+        els.trackInput.value = lastCreatedCode;
+        renderTrackResults(lastCreatedCode);
+      });
+
+      // Tab 3 track events
+      els.trackForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        renderTrackResults(els.trackInput.value);
+      });
+
+      els.recentTrackBtn.addEventListener('click', function () {
+        const code = els.recentTrackBtn.textContent.trim();
+        els.trackInput.value = code;
+        renderTrackResults(code);
+      });
+
+      els.trackResults.addEventListener('click', function (e) {
+        const printBtn = e.target.closest('button[data-print-code]');
+        if (printBtn) {
+          const code = printBtn.getAttribute('data-print-code');
+          const phone = printBtn.getAttribute('data-print-phone');
+          const row = allRows.find(function (r) {
+            return String(r.request_code || '') === code && String(r.phone || '') === phone;
+          });
+          if (row) printBookingSlip(row);
+          return;
+        }
+
+        const cancelBtn = e.target.closest('button[data-cancel-code]');
+        if (cancelBtn) {
+          const code = cancelBtn.getAttribute('data-cancel-code');
+          const phone = cancelBtn.getAttribute('data-cancel-phone');
+          const row = allRows.find(function (r) {
+            return String(r.request_code || '') === code && String(r.phone || '') === phone;
+          });
+          if (row) cancelPendingBooking(row);
+        }
+      });
+
+      // Init
+      els.fDate.value = getTodayIso();
+      updateRecentTrackChip();
       loadVenueUsageLogs();
     })();
   </script>
