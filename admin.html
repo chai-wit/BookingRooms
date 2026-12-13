@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ระบบจัดการและอนุมัติคำขอใช้สถานที่ (Admin) - โรงเรียนชัยบาดาลวิทยา</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-hover: #047857;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --info: #0284c7;
+      --info-soft: #f0f9ff;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Thonburi", "Segoe UI", Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.3rem;
+      line-height: 1.3;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 0.88rem;
+      opacity: 0.88;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Approver Bar */
+    .approver-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .approver-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 320px;
+    }
+
+    .approver-group label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .auth-status {
+      font-size: 0.84rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .auth-status.logged-in {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 14px;
+      min-height: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      min-height: 36px;
+      font-size: 0.85rem;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: #1e3a8a;
+    }
+
+    .btn-light:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-ghost-light:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--success-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    .btn-info {
+      background: var(--info);
+      color: #ffffff;
+    }
+
+    .btn-info:hover:not(:disabled) {
+      background: #0369a1;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f9fafb;
+    }
+
+    /* Inputs */
+    .input, .select, .textarea {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--primary);
+    }
+
+    .textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    /* Banners */
+    .error-panel {
+      display: none;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      border-left: 5px solid var(--danger);
+      color: #991b1b;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .error-panel.show {
+      display: block;
+    }
+
+    .error-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .error-title {
+      margin: 0;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .error-meta {
+      font-size: 0.82rem;
+      margin: 3px 0 8px 0;
+    }
+
+    .error-detail {
+      background: #ffffff;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 200px;
+      overflow: auto;
+      margin: 0 0 8px 0;
+    }
+
+    .error-hint {
+      margin: 0;
+      font-size: 0.85rem;
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 1200;
+      background: #065f46;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      font-weight: 600;
+      font-size: 0.92rem;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+      text-align: left;
+    }
+
+    .stat-card:hover {
+      border-color: #93c5fd;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .stat-pending .stat-value { color: var(--warn); }
+    .stat-approved .stat-value { color: var(--success); }
+    .stat-completed .stat-value { color: var(--info); }
+    .stat-rejected .stat-value { color: var(--danger); }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-count {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toolbar .input {
+      flex: 1 1 240px;
+    }
+
+    .toolbar .select {
+      flex: 0 1 210px;
+    }
+
+    /* Queue Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .booking-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .booking-card.has-conflict {
+      border-color: #fca5a5;
+      box-shadow: 0 2px 10px rgba(220, 38, 38, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .req-code {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .activity-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 2px 0 0 0;
+      word-break: break-word;
+    }
+
+    .badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-approved { background: #d1fae5; color: #065f46; }
+    .badge-rejected { background: #fee2e2; color: #991b1b; }
+    .badge-completed { background: #dbeafe; color: #1e40af; }
+    .badge-cancelled { background: #e5e7eb; color: #374151; }
+    .badge-overdue { background: #ffedd5; color: #9a3412; }
+    .badge-conflict { background: #dc2626; color: #ffffff; }
+
+    .conflict-alert {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      color: #991b1b;
+    }
+
+    .conflict-alert strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 6px 10px;
+      font-size: 0.88rem;
+    }
+
+    .meta-k {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-v {
+      color: var(--text);
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .note-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.86rem;
+    }
+
+    .note-box.reject-note {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-actions .btn {
+      flex: 1 1 120px;
+    }
+
+    .link-btn {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Loading & Empty */
+    .state-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 16px;
+      text-align: center;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #e5e7eb;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 10px auto;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-summary {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      cursor: pointer;
+      color: #374151;
+    }
+
+    .chip-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .equip-checklist {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .equip-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .equip-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* Responsive iPad / Mobile */
+    @media (max-width: 1024px) {
+      .container {
+        padding: 12px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .meta-grid {
+        grid-template-columns: 98px minmax(0, 1fr);
+      }
+
+      .header h1 {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <h1>ระบบจัดการคำขอใช้สถานที่ (Admin)</h1>
+        <p>โรงเรียนชัยบาดาลวิทยา • อนุมัติคำขอ ไม่อนุมัติพร้อมเหตุผล และตรวจรับคืนสถานที่</p>
+      </div>
+      <div class="header-actions">
+        <button id="authBtn" class="btn btn-ghost-light" type="button">เข้าสู่ระบบ Auth</button>
+        <button id="exportCsvBtn" class="btn btn-ghost-light" type="button">ส่งออก CSV</button>
+        <button id="refreshBtn" class="btn btn-light" type="button">รีเฟรชข้อมูล</button>
+      </div>
+    </header>
+
+    <!-- แถบระบุชื่อผู้อนุมัติ/เจ้าหน้าที่ -->
+    <section class="approver-bar">
+      <div class="approver-group">
+        <label for="approverNameInput">ชื่อผู้อนุมัติ / เจ้าหน้าที่:</label>
+        <input
+          id="approverNameInput"
+          class="input"
+          style="flex: 1 1 220px; max-width: 340px;"
+          type="text"
+          placeholder="เช่น นายสมชาย พัฒนา (หัวหน้างานอาคารสถานที่)"
+        />
+      </div>
+      <div id="authStatusBadge" class="auth-status">โหมดเชื่อมต่อ: คีย์สาธารณะ (Anon)</div>
+    </section>
+
+    <!-- แผงแสดง Error บนหน้าจอ -->
+    <section id="errorPanel" class="error-panel" role="alert" aria-live="assertive">
+      <div class="error-head">
+        <div>
+          <h2 id="errorTitle" class="error-title">เกิดข้อผิดพลาด</h2>
+          <div id="errorMeta" class="error-meta"></div>
+        </div>
+        <button id="closeErrorBtn" class="btn btn-outline btn-sm" type="button">ปิด</button>
+      </div>
+      <pre id="errorDetail" class="error-detail"></pre>
+      <p id="errorHint" class="error-hint"></p>
+    </section>
+
+    <!-- สรุปสถานะ -->
+    <section class="stats-grid">
+      <button class="stat-card stat-pending" type="button" data-jump-tab="pending">
+        <div class="stat-label">รออนุมัติ (Pending)</div>
+        <div id="statPending" class="stat-value">0</div>
+      </button>
+      <button class="stat-card stat-approved" type="button" data-jump-tab="approved">
+        <div class="stat-label">อนุมัติแล้ว / รอตรวจรับคืน</div>
+        <div id="statApproved" class="stat-value">0</div>
+      </button>
+      <button class="stat-card" type="button" data-jump-tab="all">
+        <div class="stat-label">กิจกรรมวันนี้</div>
+        <div id="statToday" class="stat-value">0</div>
+      </button>
+      <button class="stat-card stat-completed" type="button" data-jump-tab="completed">
+        <div class="stat-label">ตรวจรับคืนแล้ว</div>
+        <div id="statCompleted" class="stat-value">0</div>
+      </button>
+      <button class="stat-card stat-rejected" type="button" data-jump-tab="rejected">
+        <div class="stat-label">ไม่อนุมัติ / ยกเลิก</div>
+        <div id="statRejected" class="stat-value">0</div>
+      </button>
+    </section>
+
+    <!-- แท็บสลับกลุ่มงาน -->
+    <nav class="tabs-bar" aria-label="หมวดหมู่งานแอดมิน">
+      <button class="tab-btn active" type="button" data-tab="pending">
+        รออนุมัติ <span id="tabCountPending" class="tab-count">0</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="approved">
+        อนุมัติแล้ว / รอตรวจรับคืน <span id="tabCountApproved" class="tab-count">0</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="completed">
+        เสร็จสิ้นแล้ว <span id="tabCountCompleted" class="tab-count">0</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="rejected">
+        ไม่อนุมัติ / ยกเลิก <span id="tabCountRejected" class="tab-count">0</span>
+      </button>
+      <button class="tab-btn" type="button" data-tab="all">
+        ทั้งหมด <span id="tabCountAll" class="tab-count">0</span>
+      </button>
+    </nav>
+
+    <!-- แถบค้นหาและกรอง -->
+    <section class="toolbar">
+      <input
+        id="searchInput"
+        class="input"
+        type="search"
+        placeholder="ค้นหาเลขที่คำขอ, ชื่อกิจกรรม, ผู้ขอใช้, กลุ่มสาระฯ, เบอร์โทร..."
+      />
+      <select id="venueFilter" class="select">
+        <option value="">ทุกสถานที่</option>
+      </select>
+      <input id="dateFilter" class="input" style="flex: 0 1 170px;" type="date" aria-label="กรองตามวันที่" />
+      <button id="clearFilterBtn" class="btn btn-outline btn-sm" type="button">ล้างตัวกรอง</button>
+    </section>
+
+    <!-- กำลังโหลด -->
+    <div id="loadingBox" class="state-box">
+      <div class="spinner"></div>
+      <div>กำลังโหลดรายการคำขอจาก Supabase...</div>
+    </div>
+
+    <!-- รายการการ์ดจัดการ -->
+    <section id="cardsContainer" class="cards-grid hidden"></section>
+
+    <!-- กรณีไม่พบข้อมูล -->
+    <div id="emptyBox" class="state-box hidden">ไม่พบรายการคำขอในหมวดหมู่นี้</div>
+  </div>
+
+  <!-- Modal 1: อนุมัติคำขอ -->
+  <div id="approveModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="approveModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="approveModalTitle" class="modal-title">ยืนยันการอนุมัติใช้สถานที่</h3>
+        <button class="modal-close" type="button" data-close-modal="approveModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="approveSummary" class="modal-summary"></div>
+        <div id="approveConflictWarn" class="conflict-alert hidden"></div>
+        <div class="form-field">
+          <label for="approveApproverInput">ชื่อผู้อนุมัติ (approver_name) *</label>
+          <input id="approveApproverInput" class="input" type="text" placeholder="ระบุชื่อผู้อนุมัติ" />
+        </div>
+        <div class="form-field">
+          <label for="approveNoteInput">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+          <textarea id="approveNoteInput" class="textarea" placeholder="เช่น อนุญาตให้เข้าจัดสถานที่ล่วงหน้า 30 นาที"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" data-close-modal="approveModal">ยกเลิก</button>
+        <button id="confirmApproveBtn" class="btn btn-success" type="button">ยืนยันอนุมัติ (Approved)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: ไม่อนุมัติพร้อมระบุเหตุผล -->
+  <div id="rejectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rejectModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="rejectModalTitle" class="modal-title">ไม่อนุมัติคำขอใช้สถานที่</h3>
+        <button class="modal-close" type="button" data-close-modal="rejectModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="rejectSummary" class="modal-summary"></div>
+        <div class="form-field">
+          <label for="rejectApproverInput">ชื่อผู้พิจารณา (approver_name) *</label>
+          <input id="rejectApproverInput" class="input" type="text" placeholder="ระบุชื่อผู้อนุมัติ" />
+        </div>
+        <div class="form-field">
+          <label for="rejectReasonInput">เหตุผลที่ไม่อนุมัติ (บันทึกลง return_note) *</label>
+          <div class="quick-chips">
+            <button class="chip-btn" type="button" data-reject-chip="ไม่อนุมัติเนื่องจากวันและเวลาซ้อนทับกับกิจกรรมอื่น">เวลาซ้อนทับ</button>
+            <button class="chip-btn" type="button" data-reject-chip="ไม่อนุมัติเนื่องจากสถานที่อยู่ระหว่างปิดปรับปรุง/ซ่อมบำรุง">สถานที่ปิดปรับปรุง</button>
+            <button class="chip-btn" type="button" data-reject-chip="ไม่อนุมัติเนื่องจากเอกสารแนบหรือรายละเอียดไม่ครบถ้วน กรุณาส่งคำขอใหม่">เอกสารไม่ครบถ้วน</button>
+            <button class="chip-btn" type="button" data-reject-chip="ไม่อนุมัติเนื่องจากจำนวนผู้เข้าร่วมเกินความจุของสถานที่">เกินความจุห้อง</button>
+          </div>
+          <textarea id="rejectReasonInput" class="textarea" placeholder="กรุณาระบุเหตุผลประกอบการไม่อนุมัติ..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" data-close-modal="rejectModal">ยกเลิก</button>
+        <button id="confirmRejectBtn" class="btn btn-danger" type="button">ยืนยันไม่อนุมัติ (Rejected)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: ตรวจรับคืนสถานที่ -->
+  <div id="inspectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inspectModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="inspectModalTitle" class="modal-title">บันทึกตรวจรับคืนสถานที่และอุปกรณ์</h3>
+        <button class="modal-close" type="button" data-close-modal="inspectModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="inspectSummary" class="modal-summary"></div>
+
+        <div id="inspectEquipSection" class="form-field">
+          <label>เช็กรายการอุปกรณ์ที่ขอใช้ (ติ๊กเมื่อตรวจรับคืนแล้ว)</label>
+          <div id="inspectEquipList" class="equip-checklist"></div>
+          <div>
+            <button id="fillChecklistNoteBtn" class="btn btn-outline btn-sm" type="button">ดึงผลเช็กอุปกรณ์ใส่ช่องบันทึก</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="inspectNoteInput">บันทึกผลการตรวจรับคืน (return_note) *</label>
+          <div class="quick-chips">
+            <button class="chip-btn" type="button" data-inspect-chip="สถานที่สะอาดเรียบร้อย ปิดไฟ/แอร์ครบ คืนอุปกรณ์ครบทุกรายการ">เรียบร้อยครบถ้วน</button>
+            <button class="chip-btn" type="button" data-inspect-chip="ตรวจรับคืนสถานที่เรียบร้อยดี (ไม่มีการยืมอุปกรณ์เพิ่ม)">เรียบร้อย (ไม่มียืมอุปกรณ์)</button>
+            <button class="chip-btn" type="button" data-inspect-chip="พบอุปกรณ์ชำรุด/สูญหาย กรุณาติดต่อเจ้าหน้าที่: ">พบอุปกรณ์ชำรุด/สูญหาย</button>
+          </div>
+          <textarea id="inspectNoteInput" class="textarea" placeholder="ระบุสภาพความเรียบร้อยของสถานที่และอุปกรณ์ที่รับคืน..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" data-close-modal="inspectModal">ยกเลิก</button>
+        <button id="confirmInspectBtn" class="btn btn-info" type="button">บันทึกตรวจรับและปิดงาน (Completed)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: เข้าสู่ระบบ Supabase Auth (เผื่อกรณีเปิด RLS เฉพาะ Authenticated) -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="authModalTitle" class="modal-title">เข้าสู่ระบบแอดมิน (Supabase Auth)</h3>
+        <button class="modal-close" type="button" data-close-modal="authModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="margin: 0; font-size: 0.88rem;">
+          ใช้สำหรับกรณีที่ตารางตั้งค่า RLS อนุญาตให้แก้ไขข้อมูลเฉพาะบัญชีแอดมินที่ล็อกอินแล้ว (หากเปิด RLS แบบสาธารณะไม่จำเป็นต้องล็อกอิน)
+        </p>
+        <div class="form-field">
+          <label for="authEmailInput">อีเมลแอดมิน</label>
+          <input id="authEmailInput" class="input" type="email" placeholder="admin@school.ac.th" />
+        </div>
+        <div class="form-field">
+          <label for="authPasswordInput">รหัสผ่าน</label>
+          <input id="authPasswordInput" class="input" type="password" placeholder="••••••••" />
+        </div>
+        <div id="authErrorText" style="color: var(--danger); font-size: 0.86rem; display: none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="logoutBtn" class="btn btn-outline hidden" type="button">ออกจากระบบ</button>
+        <button class="btn btn-outline" type="button" data-close-modal="authModal">ปิด</button>
+        <button id="confirmAuthBtn" class="btn btn-primary" type="button">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast แจ้งเตือนสำเร็จ -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SUPABASE_REST_URL = 'https://nnlhagorykgsnymnwqsk.supabase.co/rest/v1/';
+      const SUPABASE_ORIGIN = new URL(SUPABASE_REST_URL).origin;
+      const SUPABASE_API_KEY = 'sb_publishable_GBKa6_nlA2h2Lnp8rakl3w_eyv-4iM7';
+      const TABLE_NAME = 'venue_usage_logs';
+      const COLUMNS = [
+        'phone',
+        'request_code',
+        'requester_name',
+        'department',
+        'venue_name',
+        'equipment_list',
+        'activity_name',
+        'usage_detail',
+        'attendee_count',
+        'usage_date',
+        'start_time',
+        'end_time',
+        'attachment_url',
+        'status',
+        'approver_name',
+        'return_note'
+      ];
+
+      const STORAGE_APPROVER_KEY = 'cbw_admin_approver_name';
+      const STORAGE_AUTH_KEY = 'cbw_admin_auth_session';
+
+      let allRows = [];
+      let conflictMap = new Map();
+      let activeTab = 'pending';
+      let selectedRow = null;
+      let authSession = loadSavedAuth();
+
+      const els = {
+        approverNameInput: document.getElementById('approverNameInput'),
+        authBtn: document.getElementById('authBtn'),
+        authStatusBadge: document.getElementById('authStatusBadge'),
+        exportCsvBtn: document.getElementById('exportCsvBtn'),
+        refreshBtn: document.getElementById('refreshBtn'),
+        errorPanel: document.getElementById('errorPanel'),
+        errorTitle: document.getElementById('errorTitle'),
+        errorMeta: document.getElementById('errorMeta'),
+        errorDetail: document.getElementById('errorDetail'),
+        errorHint: document.getElementById('errorHint'),
+        closeErrorBtn: document.getElementById('closeErrorBtn'),
+        searchInput: document.getElementById('searchInput'),
+        venueFilter: document.getElementById('venueFilter'),
+        dateFilter: document.getElementById('dateFilter'),
+        clearFilterBtn: document.getElementById('clearFilterBtn'),
+        loadingBox: document.getElementById('loadingBox'),
+        cardsContainer: document.getElementById('cardsContainer'),
+        emptyBox: document.getElementById('emptyBox'),
+        toast: document.getElementById('toast'),
+        // Stats
+        statPending: document.getElementById('statPending'),
+        statApproved: document.getElementById('statApproved'),
+        statToday: document.getElementById('statToday'),
+        statCompleted: document.getElementById('statCompleted'),
+        statRejected: document.getElementById('statRejected'),
+        tabCountPending: document.getElementById('tabCountPending'),
+        tabCountApproved: document.getElementById('tabCountApproved'),
+        tabCountCompleted: document.getElementById('tabCountCompleted'),
+        tabCountRejected: document.getElementById('tabCountRejected'),
+        tabCountAll: document.getElementById('tabCountAll'),
+        // Approve modal
+        approveModal: document.getElementById('approveModal'),
+        approveSummary: document.getElementById('approveSummary'),
+        approveConflictWarn: document.getElementById('approveConflictWarn'),
+        approveApproverInput: document.getElementById('approveApproverInput'),
+        approveNoteInput: document.getElementById('approveNoteInput'),
+        confirmApproveBtn: document.getElementById('confirmApproveBtn'),
+        // Reject modal
+        rejectModal: document.getElementById('rejectModal'),
+        rejectSummary: document.getElementById('rejectSummary'),
+        rejectApproverInput: document.getElementById('rejectApproverInput'),
+        rejectReasonInput: document.getElementById('rejectReasonInput'),
+        confirmRejectBtn: document.getElementById('confirmRejectBtn'),
+        // Inspect modal
+        inspectModal: document.getElementById('inspectModal'),
+        inspectSummary: document.getElementById('inspectSummary'),
+        inspectEquipSection: document.getElementById('inspectEquipSection'),
+        inspectEquipList: document.getElementById('inspectEquipList'),
+        fillChecklistNoteBtn: document.getElementById('fillChecklistNoteBtn'),
+        inspectNoteInput: document.getElementById('inspectNoteInput'),
+        confirmInspectBtn: document.getElementById('confirmInspectBtn'),
+        // Auth modal
+        authModal: document.getElementById('authModal'),
+        authEmailInput: document.getElementById('authEmailInput'),
+        authPasswordInput: document.getElementById('authPasswordInput'),
+        authErrorText: document.getElementById('authErrorText'),
+        confirmAuthBtn: document.getElementById('confirmAuthBtn'),
+        logoutBtn: document.getElementById('logoutBtn')
+      };
+
+      // --- Utility Helpers ---
+      function escapeHtml(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function displayVal(val) {
+        if (val === null || val === undefined || String(val).trim() === '') {
+          return '<span class="muted">-</span>';
+        }
+        return escapeHtml(val);
+      }
+
+      function formatTime(t) {
+        if (!t) return '-';
+        const s = String(t);
+        return s.length >= 5 ? s.slice(0, 5) : s;
+      }
+
+      function parseTimeToMinutes(t) {
+        if (!t) return null;
+        const parts = String(t).split(':');
+        if (parts.length < 2) return null;
+        const h = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10);
+        if (isNaN(h) || isNaN(m)) return null;
+        return h * 60 + m;
+      }
+
+      function getTodayIso() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function isPastEndTime(row) {
+        if (!row.usage_date) return false;
+        const today = getTodayIso();
+        if (row.usage_date < today) return true;
+        if (row.usage_date > today) return false;
+        const endMin = parseTimeToMinutes(row.end_time);
+        if (endMin === null) return false;
+        const now = new Date();
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+        return nowMin >= endMin;
+      }
+
+      function getRowKey(row) {
+        return String(row.phone || '') + '||' + String(row.request_code || '');
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          els.toast.classList.remove('show');
+        }, 3200);
+      }
+
+      function showError(title, meta, detail, hint) {
+        els.errorTitle.textContent = title;
+        els.errorMeta.textContent = meta || '';
+        els.errorDetail.textContent = detail || '';
+        els.errorHint.textContent = hint || '';
+        els.errorPanel.classList.add('show');
+        els.errorPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideError() {
+        els.errorPanel.classList.remove('show');
+      }
+
+      // --- Auth & Headers ---
+      function loadSavedAuth() {
+        try {
+          const raw = localStorage.getItem(STORAGE_AUTH_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.access_token) return parsed;
+        } catch (e) {}
+        return null;
+      }
+
+      function updateAuthUi() {
+        if (authSession && authSession.access_token) {
+          const email = authSession.email || 'Authenticated';
+          els.authStatusBadge.textContent = 'เข้าสู่ระบบแล้ว: ' + email;
+          els.authStatusBadge.classList.add('logged-in');
+          els.authBtn.textContent = 'บัญชีแอดมิน';
+          els.logoutBtn.classList.remove('hidden');
+        } else {
+          els.authStatusBadge.textContent = 'โหมดเชื่อมต่อ: คีย์สาธารณะ (Anon)';
+          els.authStatusBadge.classList.remove('logged-in');
+          els.authBtn.textContent = 'เข้าสู่ระบบ Auth';
+          els.logoutBtn.classList.add('hidden');
+        }
+      }
+
+      function buildHeaders(extra) {
+        const headers = Object.assign({
+          'apikey': SUPABASE_API_KEY,
+          'Accept': 'application/json'
+        }, extra || {});
+
+        // แนบ Authorization เฉพาะกรณีล็อกอิน Supabase Auth แล้วเท่านั้น (ไม่ส่งคีย์ sb_publishable_ ใน Authorization)
+        if (authSession && authSession.access_token) {
+          headers['Authorization'] = 'Bearer ' + authSession.access_token;
+        }
+        return headers;
+      }
+
+      // --- Conflict Detection ---
+      function computeConflicts(rows) {
+        const map = new Map();
+        const activeRows = rows.filter(function (r) {
+          const st = String(r.status || '').toLowerCase().trim();
+          return st === 'pending' || st === 'approved';
+        });
+
+        for (let i = 0; i < activeRows.length; i++) {
+          const a = activeRows[i];
+          const aStart = parseTimeToMinutes(a.start_time);
+          const aEnd = parseTimeToMinutes(a.end_time);
+          if (aStart === null || aEnd === null || !a.usage_date || !a.venue_name) continue;
+
+          const conflicts = [];
+          for (let j = 0; j < activeRows.length; j++) {
+            if (i === j) continue;
+            const b = activeRows[j];
+            if (
+              String(a.venue_name).trim() === String(b.venue_name).trim() &&
+              String(a.usage_date).trim() === String(b.usage_date).trim()
+            ) {
+              const bStart = parseTimeToMinutes(b.start_time);
+              const bEnd = parseTimeToMinutes(b.end_time);
+              if (bStart !== null && bEnd !== null && aStart < bEnd && bStart < aEnd) {
+                conflicts.push(b);
+              }
+            }
+          }
+          if (conflicts.length > 0) {
+            map.set(getRowKey(a), conflicts);
+          }
+        }
+        return map;
+      }
+
+      // --- Render Helpers ---
+      function renderStatusBadge(status) {
+        const st = String(status || '').toLowerCase().trim();
+        const map = {
+          pending: { text: 'รออนุมัติ', cls: 'badge-pending' },
+          approved: { text: 'อนุมัติแล้ว', cls: 'badge-approved' },
+          rejected: { text: 'ไม่อนุมัติ', cls: 'badge-rejected' },
+          completed: { text: 'เสร็จสิ้นแล้ว', cls: 'badge-completed' },
+          cancelled: { text: 'ยกเลิก', cls: 'badge-cancelled' }
+        };
+        const item = map[st] || { text: status || '-', cls: 'badge-cancelled' };
+        return '<span class="badge ' + item.cls + '">' + escapeHtml(item.text) + '</span>';
+      }
+
+      function renderAttachment(url) {
+        if (!url || typeof url !== 'string' || !url.trim()) {
+          return '<span class="muted">-</span>';
+        }
+        const trimmed = url.trim();
+        if (/^https?:\/\//i.test(trimmed)) {
+          return '<a class="link-btn" href="' + escapeHtml(trimmed) + '" target="_blank" rel="noopener noreferrer">เปิดเอกสารแนบ</a>';
+        }
+        return escapeHtml(trimmed);
+      }
+
+      function populateVenueFilter(rows) {
+        const current = els.venueFilter.value;
+        const venueSet = new Set();
+        rows.forEach(function (r) {
+          if (r.venue_name && String(r.venue_name).trim()) {
+            venueSet.add(String(r.venue_name).trim());
+          }
+        });
+        const sorted = Array.from(venueSet).sort(function (a, b) {
+          return a.localeCompare(b, 'th');
+        });
+
+        els.venueFilter.innerHTML =
+          '<option value="">ทุกสถานที่ (' + sorted.length + ')</option>' +
+          sorted.map(function (v) {
+            return '<option value="' + escapeHtml(v) + '">' + escapeHtml(v) + '</option>';
+          }).join('');
+
+        if (current && venueSet.has(current)) {
+          els.venueFilter.value = current;
+        }
+      }
+
+      function updateCounters(rows) {
+        const today = getTodayIso();
+        let pending = 0;
+        let approved = 0;
+        let completed = 0;
+        let rejected = 0;
+        let todayCount = 0;
+
+        rows.forEach(function (r) {
+          const st = String(r.status || '').toLowerCase().trim();
+          if (st === 'pending') pending++;
+          else if (st === 'approved') approved++;
+          else if (st === 'completed') completed++;
+          else if (st === 'rejected' || st === 'cancelled') rejected++;
+
+          if (r.usage_date === today && (st === 'pending' || st === 'approved')) {
+            todayCount++;
+          }
+        });
+
+        els.statPending.textContent = pending;
+        els.statApproved.textContent = approved;
+        els.statToday.textContent = todayCount;
+        els.statCompleted.textContent = completed;
+        els.statRejected.textContent = rejected;
+
+        els.tabCountPending.textContent = pending;
+        els.tabCountApproved.textContent = approved;
+        els.tabCountCompleted.textContent = completed;
+        els.tabCountRejected.textContent = rejected;
+        els.tabCountAll.textContent = rows.length;
+      }
+
+      function getFilteredRows() {
+        const keyword = els.searchInput.value.trim().toLowerCase();
+        const venueVal = els.venueFilter.value.trim();
+        const dateVal = els.dateFilter.value.trim();
+
+        return allRows.filter(function (r) {
+          const st = String(r.status || '').toLowerCase().trim();
+
+          if (activeTab === 'pending' && st !== 'pending') return false;
+          if (activeTab === 'approved' && st !== 'approved') return false;
+          if (activeTab === 'completed' && st !== 'completed') return false;
+          if (activeTab === 'rejected' && st !== 'rejected' && st !== 'cancelled') return false;
+
+          if (venueVal && String(r.venue_name || '').trim() !== venueVal) return false;
+          if (dateVal && String(r.usage_date || '').trim() !== dateVal) return false;
+
+          if (keyword) {
+            const matched = COLUMNS.some(function (col) {
+              const v = r[col];
+              return v !== null && v !== undefined && String(v).toLowerCase().indexOf(keyword) !== -1;
+            });
+            if (!matched) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderCards() {
+        const rows = getFilteredRows();
+
+        if (rows.length === 0) {
+          els.cardsContainer.classList.add('hidden');
+          els.emptyBox.classList.remove('hidden');
+          return;
+        }
+
+        els.emptyBox.classList.add('hidden');
+        els.cardsContainer.classList.remove('hidden');
+
+        els.cardsContainer.innerHTML = rows.map(function (r) {
+          const st = String(r.status || '').toLowerCase().trim();
+          const key = getRowKey(r);
+          const conflicts = conflictMap.get(key) || [];
+          const hasConflict = conflicts.length > 0;
+          const readyToInspect = st === 'approved' && isPastEndTime(r);
+
+          let conflictHtml = '';
+          if (hasConflict) {
+            const items = conflicts.map(function (c) {
+              return escapeHtml(c.request_code || '-') + ' (' +
+                escapeHtml(formatTime(c.start_time) + '-' + formatTime(c.end_time)) +
+                ' • ' + escapeHtml(c.activity_name || '') + ' [' + escapeHtml(c.status || '') + '])';
+            }).join('<br>');
+            conflictHtml =
+              '<div class="conflict-alert">' +
+                '<strong>พบช่วงเวลาซ้อนทับในสถานที่เดียวกัน:</strong>' +
+                items +
+              '</div>';
+          }
+
+          let noteHtml = '';
+          if (r.return_note && String(r.return_note).trim()) {
+            const isReject = st === 'rejected';
+            noteHtml =
+              '<div class="note-box ' + (isReject ? 'reject-note' : '') + '">' +
+                '<strong>' + (isReject ? 'เหตุผลที่ไม่อนุมัติ: ' : 'หมายเหตุ / ผลตรวจรับคืน: ') + '</strong>' +
+                escapeHtml(r.return_note) +
+              '</div>';
+          }
+
+          // Action buttons per status
+          let actionsHtml = '';
+          if (st === 'pending') {
+            actionsHtml =
+              '<button class="btn btn-success" type="button" data-action="approve" data-key="' + escapeHtml(key) + '">อนุมัติ</button>' +
+              '<button class="btn btn-danger" type="button" data-action="reject" data-key="' + escapeHtml(key) + '">ไม่อนุมัติ</button>';
+          } else if (st === 'approved') {
+            actionsHtml =
+              '<button class="btn btn-info" type="button" data-action="inspect" data-key="' + escapeHtml(key) + '">ตรวจรับคืน / ปิดงาน</button>' +
+              '<button class="btn btn-outline" type="button" data-action="reject" data-key="' + escapeHtml(key) + '">ยกเลิก/ไม่อนุมัติ</button>';
+          } else if (st === 'completed') {
+            actionsHtml =
+              '<button class="btn btn-outline" type="button" data-action="inspect" data-key="' + escapeHtml(key) + '">แก้ไขบันทึกตรวจรับ</button>';
+          } else if (st === 'rejected' || st === 'cancelled') {
+            actionsHtml =
+              '<button class="btn btn-outline" type="button" data-action="approve" data-key="' + escapeHtml(key) + '">พิจารณาอนุมัติใหม่</button>';
+          }
+
+          return (
+            '<article class="booking-card ' + (hasConflict ? 'has-conflict' : '') + '">' +
+              '<div class="card-top">' +
+                '<div>' +
+                  '<div class="req-code">' + displayVal(r.request_code) + '</div>' +
+                  '<div class="activity-title">' + displayVal(r.activity_name) + '</div>' +
+                '</div>' +
+                '<div class="badges-wrap">' +
+                  (hasConflict ? '<span class="badge badge-conflict">เวลาชนกัน</span>' : '') +
+                  (readyToInspect ? '<span class="badge badge-overdue">ถึงเวลาตรวจรับคืน</span>' : '') +
+                  renderStatusBadge(r.status) +
+                '</div>' +
+              '</div>' +
+              conflictHtml +
+              '<div class="meta-grid">' +
+                '<div class="meta-k">สถานที่</div><div class="meta-v"><strong>' + displayVal(r.venue_name) + '</strong></div>' +
+                '<div class="meta-k">วันและเวลา</div><div class="meta-v">' + displayVal(r.usage_date) + ' เวลา ' + escapeHtml(formatTime(r.start_time) + ' - ' + formatTime(r.end_time)) + ' น.</div>' +
+                '<div class="meta-k">ผู้ขอใช้</div><div class="meta-v">' + displayVal(r.requester_name) + ' (' + displayVal(r.phone) + ')</div>' +
+                '<div class="meta-k">กลุ่มสาระ/ฝ่าย</div><div class="meta-v">' + displayVal(r.department) + '</div>' +
+                '<div class="meta-k">จำนวนผู้เข้าร่วม</div><div class="meta-v">' + (r.attendee_count ? escapeHtml(r.attendee_count) + ' คน' : '<span class="muted">-</span>') + '</div>' +
+                '<div class="meta-k">อุปกรณ์ที่ขอใช้</div><div class="meta-v">' + displayVal(r.equipment_list) + '</div>' +
+                '<div class="meta-k">รายละเอียด</div><div class="meta-v">' + displayVal(r.usage_detail) + '</div>' +
+                '<div class="meta-k">เอกสารแนบ</div><div class="meta-v">' + renderAttachment(r.attachment_url) + '</div>' +
+                '<div class="meta-k">ผู้อนุมัติ</div><div class="meta-v">' + displayVal(r.approver_name) + '</div>' +
+              '</div>' +
+              noteHtml +
+              '<div class="card-actions">' + actionsHtml + '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      // --- Modal Management ---
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function buildSummaryHtml(r) {
+        return (
+          '<strong>' + escapeHtml(r.request_code || '-') + ' — ' + escapeHtml(r.activity_name || '-') + '</strong><br>' +
+          'สถานที่: ' + escapeHtml(r.venue_name || '-') + '<br>' +
+          'วัน-เวลา: ' + escapeHtml(r.usage_date || '-') + ' (' + escapeHtml(formatTime(r.start_time) + ' - ' + formatTime(r.end_time)) + ' น.)<br>' +
+          'ผู้ขอใช้: ' + escapeHtml(r.requester_name || '-') + ' • โทร ' + escapeHtml(r.phone || '-')
+        );
+      }
+
+      function openApproveModal(row) {
+        selectedRow = row;
+        els.approveSummary.innerHTML = buildSummaryHtml(row);
+        els.approveApproverInput.value = els.approverNameInput.value.trim() || row.approver_name || '';
+        els.approveNoteInput.value = '';
+
+        const conflicts = conflictMap.get(getRowKey(row)) || [];
+        if (conflicts.length > 0) {
+          els.approveConflictWarn.innerHTML =
+            '<strong>คำเตือน: รายการนี้มีเวลาซ้อนทับกับรายการอื่นในสถานที่เดียวกัน!</strong>' +
+            conflicts.map(function (c) {
+              return escapeHtml(c.request_code || '-') + ' (' + escapeHtml(formatTime(c.start_time) + '-' + formatTime(c.end_time)) + ' • ' + escapeHtml(c.activity_name || '') + ')';
+            }).join('<br>');
+          els.approveConflictWarn.classList.remove('hidden');
+        } else {
+          els.approveConflictWarn.classList.add('hidden');
+        }
+
+        openModal('approveModal');
+      }
+
+      function openRejectModal(row) {
+        selectedRow = row;
+        els.rejectSummary.innerHTML = buildSummaryHtml(row);
+        els.rejectApproverInput.value = els.approverNameInput.value.trim() || row.approver_name || '';
+        els.rejectReasonInput.value = row.status === 'rejected' && row.return_note ? row.return_note : '';
+        openModal('rejectModal');
+      }
+
+      function openInspectModal(row) {
+        selectedRow = row;
+        els.inspectSummary.innerHTML = buildSummaryHtml(row);
+        els.inspectNoteInput.value = row.return_note || '';
+
+        const equipRaw = String(row.equipment_list || '').trim();
+        if (equipRaw && equipRaw !== '-') {
+          const items = equipRaw
+            .split(/[,;\n]+/)
+            .map(function (s) { return s.trim(); })
+            .filter(Boolean);
+
+          els.inspectEquipList.innerHTML = items.map(function (item, idx) {
+            return (
+              '<label class="equip-item">' +
+                '<input type="checkbox" class="equip-check" value="' + escapeHtml(item) + '" checked />' +
+                '<span>' + escapeHtml(item) + '</span>' +
+              '</label>'
+            );
+          }).join('');
+          els.inspectEquipSection.classList.remove('hidden');
+        } else {
+          els.inspectEquipList.innerHTML = '';
+          els.inspectEquipSection.classList.add('hidden');
+        }
+
+        openModal('inspectModal');
+      }
+
+      // --- Supabase API Calls ---
+      async function fetchAllRows() {
+        hideError();
+        els.refreshBtn.disabled = true;
+        els.loadingBox.classList.remove('hidden');
+        els.cardsContainer.classList.add('hidden');
+        els.emptyBox.classList.add('hidden');
+
+        const endpoint = SUPABASE_REST_URL + TABLE_NAME + '?select=' + encodeURIComponent(COLUMNS.join(','));
+        const ts = new Date().toLocaleString('th-TH');
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'GET',
+            headers: buildHeaders()
+          });
+
+          const rawText = await res.text();
+          let parsed = null;
+          try { parsed = rawText ? JSON.parse(rawText) : null; } catch (e) {}
+
+          if (!res.ok) {
+            showError(
+              'ไม่สามารถดึงข้อมูลจาก Supabase ได้ (HTTP ' + res.status + ')',
+              'เวลา: ' + ts + ' | GET ' + endpoint,
+              parsed ? JSON.stringify(parsed, null, 2) : (rawText || 'ไม่มีข้อความจากเซิร์ฟเวอร์'),
+              'ตรวจสอบคีย์สาธารณะ ชื่อตาราง venue_usage_logs และ RLS Policy สำหรับ SELECT'
+            );
+            return;
+          }
+
+          allRows = Array.isArray(parsed) ? parsed : [];
+          // เรียงตามวันที่และเวลาเริ่ม (ล่าสุดขึ้นก่อนสำหรับประวัติ, ใกล้สุดขึ้นก่อนได้ตามลำดับวันที่)
+          allRows.sort(function (a, b) {
+            const dA = String(a.usage_date || '');
+            const dB = String(b.usage_date || '');
+            if (dA !== dB) return dB.localeCompare(dA);
+            return String(a.start_time || '').localeCompare(String(b.start_time || ''));
+          });
+
+          conflictMap = computeConflicts(allRows);
+          populateVenueFilter(allRows);
+          updateCounters(allRows);
+          renderCards();
+        } catch (err) {
+          showError(
+            'เชื่อมต่อเครือข่ายไม่สำเร็จ (Network Error)',
+            'เวลา: ' + ts,
+            err && err.stack ? err.stack : String(err),
+            'ตรวจสอบอินเทอร์เน็ต หรือสถานะโปรเจกต์ Supabase'
+          );
+        } finally {
+          els.loadingBox.classList.add('hidden');
+          els.refreshBtn.disabled = false;
+        }
+      }
+
+      async function patchBooking(row, payload, triggerBtn) {
+        hideError();
+        if (triggerBtn) triggerBtn.disabled = true;
+
+        const filters = [];
+        if (row.phone !== null && row.phone !== undefined && String(row.phone).trim() !== '') {
+          filters.push('phone=eq.' + encodeURIComponent(row.phone));
+        }
+        if (row.request_code !== null && row.request_code !== undefined && String(row.request_code).trim() !== '') {
+          filters.push('request_code=eq.' + encodeURIComponent(row.request_code));
+        }
+
+        if (filters.length === 0) {
+          showError('ไม่สามารถอัปเดตแถวนี้ได้', 'ไม่มีค่า phone หรือ request_code ใช้อ้างอิง', '', '');
+          if (triggerBtn) triggerBtn.disabled = false;
+          return false;
+        }
+
+        const endpoint = SUPABASE_REST_URL + TABLE_NAME + '?' + filters.join('&');
+        const ts = new Date().toLocaleString('th-TH');
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'PATCH',
+            headers: buildHeaders({
+              'Content-Type': 'application/json',
+              'Prefer': 'return=representation'
+            }),
+            body: JSON.stringify(payload)
+          });
+
+          const rawText = await res.text();
+          let parsed = null;
+          try { parsed = rawText ? JSON.parse(rawText) : null; } catch (e) {}
+
+          if (!res.ok) {
+            showError(
+              'บันทึกข้อมูลไม่สำเร็จ (HTTP ' + res.status + ')',
+              'เวลา: ' + ts + ' | PATCH ' + endpoint,
+              parsed ? JSON.stringify(parsed, null, 2) : (rawText || 'ไม่มีข้อความจากเซิร์ฟเวอร์'),
+              res.status === 401 || res.status === 403
+                ? 'สิทธิ์ถูกปฏิเสธ: กรุณาตรวจสอบ RLS Policy สำหรับ UPDATE บนตาราง venue_usage_logs หรือกด "เข้าสู่ระบบ Auth" ด้านบน'
+                : 'ตรวจสอบรูปแบบข้อมูลและชื่อคอลัมน์ใน Supabase'
+            );
+            return false;
+          }
+
+          // Supabase คืนค่า [] เมื่อ RLS ไม่อนุญาต UPDATE แม้จะตอบ HTTP 200
+          if (Array.isArray(parsed) && parsed.length === 0) {
+            showError(
+              'คำสั่งส่งผ่านแล้ว แต่ไม่มีแถวข้อมูลถูกแก้ไข (0 rows updated)',
+              'เวลา: ' + ts + ' | PATCH ' + endpoint,
+              'Response: []',
+              'สาเหตุที่พบบ่อย: ตารางเปิด RLS ไว้แต่ยังไม่ได้สร้าง Policy อนุญาต UPDATE สำหรับผู้ใช้ปัจจุบัน (anon หรือ authenticated) กรุณาเพิ่ม UPDATE Policy ใน Supabase หรือเข้าสู่ระบบด้วยบัญชีแอดมิน'
+            );
+            return false;
+          }
+
+          return true;
+        } catch (err) {
+          showError(
+            'เกิดข้อผิดพลาดระหว่างส่งข้อมูลอัปเดต',
+            'เวลา: ' + ts,
+            err && err.stack ? err.stack : String(err),
+            'ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง'
+          );
+          return false;
+        } finally {
+          if (triggerBtn) triggerBtn.disabled = false;
+        }
+      }
+
+      async function loginSupabaseAuth() {
+        const email = els.authEmailInput.value.trim();
+        const password = els.authPasswordInput.value;
+        els.authErrorText.style.display = 'none';
+
+        if (!email || !password) {
+          els.authErrorText.textContent = 'กรุณากรอกอีเมลและรหัสผ่าน';
+          els.authErrorText.style.display = 'block';
+          return;
+        }
+
+        els.confirmAuthBtn.disabled = true;
+        try {
+          const res = await fetch(SUPABASE_ORIGIN + '/auth/v1/token?grant_type=password', {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_API_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email: email, password: password })
+          });
+
+          const data = await res.json();
+          if (!res.ok || !data.access_token) {
+            els.authErrorText.textContent = data.error_description || data.msg || 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
+            els.authErrorText.style.display = 'block';
+            return;
+          }
+
+          authSession = {
+            access_token: data.access_token,
+            email: (data.user && data.user.email) ? data.user.email : email
+          };
+          localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(authSession));
+          updateAuthUi();
+          closeModal('authModal');
+          els.authPasswordInput.value = '';
+          showToast('เข้าสู่ระบบแอดมินสำเร็จ');
+          fetchAllRows();
+        } catch (err) {
+          els.authErrorText.textContent = 'เชื่อมต่อระบบยืนยันตัวตนไม่สำเร็จ: ' + String(err);
+          els.authErrorText.style.display = 'block';
+        } finally {
+          els.confirmAuthBtn.disabled = false;
+        }
+      }
+
+      // --- Export CSV ---
+      function exportCsv() {
+        const rows = getFilteredRows();
+        if (rows.length === 0) {
+          showToast('ไม่มีข้อมูลสำหรับส่งออก');
+          return;
+        }
+
+        const headerLabels = [
+          'request_code', 'status', 'usage_date', 'start_time', 'end_time',
+          'venue_name', 'activity_name', 'usage_detail', 'attendee_count',
+          'equipment_list', 'requester_name', 'department', 'phone',
+          'attachment_url', 'approver_name', 'return_note'
+        ];
+
+        function csvEscape(val) {
+          if (val === null || val === undefined) return '""';
+          const str = String(val).replace(/"/g, '""');
+          return '"' + str + '"';
+        }
+
+        const lines = [headerLabels.join(',')];
+        rows.forEach(function (r) {
+          lines.push(headerLabels.map(function (col) {
+            return csvEscape(r[col]);
+          }).join(','));
+        });
+
+        // ใส่ BOM (\uFEFF) เพื่อให้ Microsoft Excel อ่านภาษาไทยถูกต้อง
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'venue_usage_logs_' + getTodayIso() + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('ส่งออกไฟล์ CSV เรียบร้อย (' + rows.length + ' รายการ)');
+      }
+
+      // --- Event Wiring ---
+      function setActiveTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+        });
+        renderCards();
+      }
+
+      // โหลดชื่อผู้อนุมัติที่เคยบันทึกไว้
+      const savedApprover = localStorage.getItem(STORAGE_APPROVER_KEY);
+      if (savedApprover) {
+        els.approverNameInput.value = savedApprover;
+      }
+      els.approverNameInput.addEventListener('input', function () {
+        localStorage.setItem(STORAGE_APPROVER_KEY, els.approverNameInput.value.trim());
+      });
+
+      els.refreshBtn.addEventListener('click', fetchAllRows);
+      els.exportCsvBtn.addEventListener('click', exportCsv);
+      els.closeErrorBtn.addEventListener('click', hideError);
+
+      els.searchInput.addEventListener('input', renderCards);
+      els.venueFilter.addEventListener('change', renderCards);
+      els.dateFilter.addEventListener('change', renderCards);
+      els.clearFilterBtn.addEventListener('click', function () {
+        els.searchInput.value = '';
+        els.venueFilter.value = '';
+        els.dateFilter.value = '';
+        renderCards();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      document.querySelectorAll('[data-jump-tab]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          setActiveTab(card.getAttribute('data-jump-tab'));
+        });
+      });
+
+      // ปุ่มบนการ์ด (Event Delegation)
+      els.cardsContainer.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const key = btn.getAttribute('data-key');
+        const row = allRows.find(function (r) { return getRowKey(r) === key; });
+        if (!row) return;
+
+        if (action === 'approve') openApproveModal(row);
+        else if (action === 'reject') openRejectModal(row);
+        else if (action === 'inspect') openInspectModal(row);
+      });
+
+      // ปิด Modal
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      // Quick chips สำหรับเหตุผลไม่อนุมัติ
+      document.querySelectorAll('[data-reject-chip]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          els.rejectReasonInput.value = chip.getAttribute('data-reject-chip');
+          els.rejectReasonInput.focus();
+        });
+      });
+
+      // Quick chips สำหรับตรวจรับคืน
+      document.querySelectorAll('[data-inspect-chip]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          els.inspectNoteInput.value = chip.getAttribute('data-inspect-chip');
+          els.inspectNoteInput.focus();
+        });
+      });
+
+      // ปุ่มดึงผลเช็กอุปกรณ์ใส่ช่องบันทึก
+      els.fillChecklistNoteBtn.addEventListener('click', function () {
+        const checks = Array.from(els.inspectEquipList.querySelectorAll('.equip-check'));
+        const returned = checks.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+        const missing = checks.filter(function (c) { return !c.checked; }).map(function (c) { return c.value; });
+
+        const parts = [];
+        if (returned.length > 0) parts.push('คืนครบ: ' + returned.join(', '));
+        if (missing.length > 0) parts.push('ยังไม่คืน/ชำรุด: ' + missing.join(', '));
+        else parts.push('สถานที่เรียบร้อยดี');
+
+        els.inspectNoteInput.value = parts.join(' | ');
+      });
+
+      // ยืนยันอนุมัติ
+      els.confirmApproveBtn.addEventListener('click', async function () {
+        if (!selectedRow) return;
+        const approver = els.approveApproverInput.value.trim();
+        if (!approver) {
+          alert('กรุณาระบุชื่อผู้อนุมัติ');
+          els.approveApproverInput.focus();
+          return;
+        }
+        els.approverNameInput.value = approver;
+        localStorage.setItem(STORAGE_APPROVER_KEY, approver);
+
+        const note = els.approveNoteInput.value.trim();
+        const payload = {
+          status: 'approved',
+          approver_name: approver,
+          return_note: note || null
+        };
+
+        const ok = await patchBooking(selectedRow, payload, els.confirmApproveBtn);
+        if (ok) {
+          closeModal('approveModal');
+          showToast('อนุมัติคำขอ ' + (selectedRow.request_code || '') + ' เรียบร้อยแล้ว');
+          await fetchAllRows();
+        }
+      });
+
+      // ยืนยันไม่อนุมัติ
+      els.confirmRejectBtn.addEventListener('click', async function () {
+        if (!selectedRow) return;
+        const approver = els.rejectApproverInput.value.trim();
+        const reason = els.rejectReasonInput.value.trim();
+
+        if (!approver) {
+          alert('กรุณาระบุชื่อผู้พิจารณา');
+          els.rejectApproverInput.focus();
+          return;
+        }
+        if (!reason) {
+          alert('กรุณาระบุเหตุผลที่ไม่อนุมัติ');
+          els.rejectReasonInput.focus();
+          return;
+        }
+
+        els.approverNameInput.value = approver;
+        localStorage.setItem(STORAGE_APPROVER_KEY, approver);
+
+        const payload = {
+          status: 'rejected',
+          approver_name: approver,
+          return_note: reason
+        };
+
+        const ok = await patchBooking(selectedRow, payload, els.confirmRejectBtn);
+        if (ok) {
+          closeModal('rejectModal');
+          showToast('บันทึกไม่อนุมัติคำขอ ' + (selectedRow.request_code || '') + ' แล้ว');
+          await fetchAllRows();
+        }
+      });
+
+      // ยืนยันตรวจรับคืนสถานที่
+      els.confirmInspectBtn.addEventListener('click', async function () {
+        if (!selectedRow) return;
+        const note = els.inspectNoteInput.value.trim();
+        if (!note) {
+          alert('กรุณาระบุบันทึกผลการตรวจรับคืนสถานที่');
+          els.inspectNoteInput.focus();
+          return;
+        }
+
+        const payload = {
+          status: 'completed',
+          return_note: note
+        };
+        const approver = els.approverNameInput.value.trim();
+        if (!selectedRow.approver_name && approver) {
+          payload.approver_name = approver;
+        }
+
+        const ok = await patchBooking(selectedRow, payload, els.confirmInspectBtn);
+        if (ok) {
+          closeModal('inspectModal');
+          showToast('บันทึกตรวจรับคืนและปิดงาน ' + (selectedRow.request_code || '') + ' เรียบร้อย');
+          await fetchAllRows();
+        }
+      });
+
+      // Auth modal actions
+      els.authBtn.addEventListener('click', function () {
+        els.authErrorText.style.display = 'none';
+        if (authSession && authSession.email) {
+          els.authEmailInput.value = authSession.email;
+        }
+        openModal('authModal');
+      });
+
+      els.confirmAuthBtn.addEventListener('click', loginSupabaseAuth);
+      els.logoutBtn.addEventListener('click', function () {
+        authSession = null;
+        localStorage.removeItem(STORAGE_AUTH_KEY);
+        updateAuthUi();
+        closeModal('authModal');
+        showToast('ออกจากระบบแล้ว');
+        fetchAllRows();
+      });
+
+      // เริ่มต้นทำงาน
+      updateAuthUi();
+      fetchAllRows();
+    })();
+  </script>
+</body>
+</html>
